@@ -14,12 +14,14 @@ jobs:
         with:
           python-version: '3.12'
       - name: Unit tests
-        run: python -m unittest -v test_scenario_journal.py test_generate_scenarios.py
+        run: python -m unittest -v test_scenario_journal.py test_generate_scenarios.py test_scenario_ledger.py
       - name: Evaluate scenario registry
         run: python scenario_journal.py
       - name: Generate WATCH candidates
         run: python generate_scenarios.py
+      - name: Update test paper ledger
+        run: python scenario_ledger.py
       - name: Show summary
         run: |
-          python -c "import json; d=json.load(open('data/scenario_journal.json')); print('Recorded scenarios:',d['scenario_count']); print('Results:',d['results'])"
-          python -c "import json; d=json.load(open('data/scenario_candidates.json')); print('WATCH candidates:',len(d['plans'])); print('Coins:',sorted(set(x['coin'] for x in d['plans'])))"
+          python -c "import json; d=json.load(open('data/scenario_candidates.json')); print('WATCH candidates:',len(d['plans']))"
+          python -c "import json; d=json.load(open('data/scenario_ledger.json')); print('Paper records:',len(d['records'])); print('Statuses:',[r['status'] for r in d['records']])"
