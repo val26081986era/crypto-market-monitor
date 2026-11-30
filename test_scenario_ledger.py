@@ -4,8 +4,8 @@ from scenario_ledger import sync,BAR_MS
 def bar(t,close,hi=None,lo=None):
     return {"time":t,"close":close,"high":hi if hi is not None else close,
             "low":lo if lo is not None else close,"closed":True}
-def candidate(t=BAR_MS):
-    return {"snapshot_at":"1970-01-01T00:15:00+00:00",
+def candidate(t=2*BAR_MS):
+    return {"snapshot_at":"1970-01-01T00:30:00+00:00",
             "plans":[{"id":"BTC-LONG-1","coin":"BTC","direction":"LONG","source":"okx","status":"WATCH",
                       "created_at_ms":t,"trigger":100,"sl":95,"tp1":105,"tp2":110}]}
 def data(bars):
