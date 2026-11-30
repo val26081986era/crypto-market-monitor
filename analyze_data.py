@@ -106,6 +106,31 @@ def divergences(c, wing=3, max_gap=60):
     events.sort(key=lambda e:e["confirmed_at"])
     return {"pivot_wing":wing,"max_gap_bars":max_gap,"rsi_sampling":"price_pivot_bar","events":events[-10:]}
 
+def fibonacci(c, wing=3):
+    pivots = []
+    for j in range(wing,len(c)-wing):
+        neighbors = c[j-wing:j]+c[j+1:j+wing+1]
+        high = all(c[j]["high"]>b["high"] for b in neighbors)
+        low = all(c[j]["low"]<b["low"] for b in neighbors)
+        if high == low:
+            continue
+        side = "high" if high else "low"
+        p = {"side":side,"price":c[j][side],"time":c[j]["time"],"confirmed_at":c[j+wing]["time"]}
+        if pivots and pivots[-1]["side"]==side:
+            if (side=="high" and p["price"]>pivots[-1]["price"]) or (side=="low" and p["price"]<pivots[-1]["price"]):
+                pivots[-1]=p
+        else:
+            pivots.append(p)
+    if len(pivots)<2:
+        return None
+    a,b=pivots[-2:]
+    delta=b["price"]-a["price"]
+    if not delta or (delta>0)!=(b["side"]=="high"):
+        return None
+    return {"start":a,"end":b,"direction":"up" if delta>0 else "down",
+            "retracements":{str(k):b["price"]-delta*k for k in (0.236,0.382,0.5,0.618,0.786)},
+            "extensions":{str(k):a["price"]+delta*k for k in (1.272,1.618)}}
+
 def analyze(rows):
     c = [r for r in rows if r["closed"]]
     if len(c) < 200:
@@ -121,7 +146,7 @@ def analyze(rows):
     tr = [max(b["high"]-b["low"],abs(b["high"]-a["close"]),abs(b["low"]-a["close"])) for a,b in zip(c,c[1:])]
     vol = mean([r["volume"] for r in c[-21:-1]])
     return {"closed_candles":len(c),"last_closed_time":c[-1]["time"],
-            "close":x[-1],"structure":structure(c),"divergences":divergences(c),"rsi14":rsi,"ema":{str(n):ema(x,n)[-1] for n in (20,50,100,200)},
+            "close":x[-1],"structure":structure(c),"divergences":divergences(c),"fibonacci":fibonacci(c),"rsi14":rsi,"ema":{str(n):ema(x,n)[-1] for n in (20,50,100,200)},
             "macd":macd[-1],"macd_signal":signal,"macd_histogram":macd[-1]-signal,
             "atr14":wilder(tr,14),"volume_ratio_20":c[-1]["volume"]/vol if vol else None,
             "prior_20_high":max(r["high"] for r in c[-21:-1]),
