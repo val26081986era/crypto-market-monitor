@@ -164,6 +164,51 @@ def liquidity(c, atr, wing=3, lookback=100):
     sweeps.sort(key=lambda s:s["time"])
     return {"method":"price_proxy","tolerance":tolerance,"lookback_bars":lookback,"zones":zones,"recent_sweeps":sweeps[-10:]}
 
+def breakout_retest(c, wing=3, window=12):
+    """Causal close-based breaks and subsequent retests."""
+    levels = {}
+    events = []
+    tr = [max(b["high"]-b["low"],abs(b["high"]-a["close"]),abs(b["low"]-a["close"])) for a,b in zip(c,c[1:])]
+    atr = None
+    for i,b in enumerate(c):
+        if i==14:
+            atr=mean(tr[:14])
+        elif i>14:
+            atr=(atr*13+tr[i-1])/14
+        j=i-wing
+        if j>=wing:
+            neighbors=c[j-wing:j]+c[j+1:i+1]
+            for field in ("high","low"):
+                p=c[j][field]
+                if (all(p>q[field] for q in neighbors) if field=="high" else all(p<q[field] for q in neighbors)):
+                    levels[field]=(p,c[j]["time"])
+        for e in events:
+            if e["status"]!="pending":
+                continue
+            age=i-e["index"]
+            if age>window:
+                e["status"]="expired"
+                continue
+            if age<1:
+                continue
+            level,tol=e["level"],e["tolerance"]
+            up=e["direction"]=="bullish"
+            if (b["close"]<level-tol if up else b["close"]>level+tol):
+                e["status"]="failed"
+            elif b["low"]<=level+tol and b["high"]>=level-tol and (b["close"]>level+tol if up else b["close"]<level-tol):
+                e["status"]="retested"
+            if e["status"]!="pending":
+                e["resolved_at"]=b["time"]
+        if atr is None:
+            continue
+        for field,(level,t) in list(levels.items()):
+            tol=max(atr*0.1,level*0.0003)
+            up=field=="high"
+            if (c[i-1]["close"]<=level+tol<b["close"] if up else c[i-1]["close"]>=level-tol>b["close"]):
+                events.append({"index":i,"time":b["time"],"pivot_time":t,"direction":"bullish" if up else "bearish","level":level,"tolerance":tol,"break_close":b["close"],"status":"pending"})
+                del levels[field]
+    return {"window_bars":window,"events":[{k:v for k,v in e.items() if k!="index"} for e in events[-20:]]}
+
 def analyze(rows):
     c = [r for r in rows if r["closed"]]
     if len(c) < 200:
@@ -179,7 +224,7 @@ def analyze(rows):
     tr = [max(b["high"]-b["low"],abs(b["high"]-a["close"]),abs(b["low"]-a["close"])) for a,b in zip(c,c[1:])]
     vol = mean([r["volume"] for r in c[-21:-1]])
     return {"closed_candles":len(c),"last_closed_time":c[-1]["time"],
-            "close":x[-1],"structure":structure(c),"divergences":divergences(c),"fibonacci":fibonacci(c),"liquidity":liquidity(c,wilder(tr,14)),"rsi14":rsi,"ema":{str(n):ema(x,n)[-1] for n in (20,50,100,200)},
+            "close":x[-1],"structure":structure(c),"divergences":divergences(c),"fibonacci":fibonacci(c),"breakout_retest":breakout_retest(c),"liquidity":liquidity(c,wilder(tr,14)),"rsi14":rsi,"ema":{str(n):ema(x,n)[-1] for n in (20,50,100,200)},
             "macd":macd[-1],"macd_signal":signal,"macd_histogram":macd[-1]-signal,
             "atr14":wilder(tr,14),"volume_ratio_20":c[-1]["volume"]/vol if vol else None,
             "prior_20_high":max(r["high"] for r in c[-21:-1]),
