@@ -26,6 +26,32 @@ def timestamp(v):
         raise ValueError("Snapshot timestamp outside five minutes")
     return t
 
+def liquidation_sample(inst, now):
+    # Public OKX recent liquidation records, not a complete market feed.
+    rows=fetch("/api/v5/public/liquidation-orders",{"instType":"SWAP","instFamily":inst.removesuffix("-SWAP"),"state":"filled","limit":"100"})
+    records=[]
+    seen=set()
+    for group in rows:
+        if group.get("instId")!=inst:
+            continue
+        for r in group.get("details",[]):
+            t=int(r["ts"])
+            if not now-3600000<=t<=now:
+                continue
+            side=r.get("posSide")
+            if side not in ("long","short"):
+                continue
+            size=num(r["sz"])
+            price=num(r["bkPx"])
+            if size<=0 or price<=0:
+                continue
+            key=(t,side,size,price)
+            if key in seen:
+                continue
+            seen.add(key)
+            records.append({"timestamp":t,"position_side":side,"contracts":size,"bankruptcy_price":price})
+    return {"source":"okx","scope":"sample_only","window_seconds":3600,"records":records,"long_contracts":sum(r["contracts"] for r in records if r["position_side"]=="long"),"short_contracts":sum(r["contracts"] for r in records if r["position_side"]=="short"),"complete":False}
+
 def main():
     root=Path("data")
     path=root/"derivatives.json"
@@ -60,7 +86,18 @@ def main():
                     item[key]={"ratio":num(r[1]),"timestamp":t,"period":"5m","scope":"OKX currency-level contract accounts"}
             except Exception as e:
                 out["errors"].append({"coin":coin,"metric":key,"error":str(e)})
-        item["liquidations_status"]="not_implemented"
+        try:
+            item["liquidations"]=liquidation_sample(inst,int(time.time()*1000))
+            item["liquidations_status"]="sample_only"
+        except Exception as e:
+            item["liquidations_status"]="unavailable"
+            out["errors"].append({"coin":coin,"metric":"liquidations","error":str(e)})
+        old_history=prev.get("data",{}).get(coin,{}).get("oi_history",[])
+        history={x["timestamp"]:x for x in old_history}
+        if item["open_interest"]:
+            v=item["open_interest"]
+            history[v["timestamp"]]={k:v[k] for k in ("timestamp","contracts","usd","base_currency")}
+        item["oi_history"]=sorted(history.values(),key=lambda x:x["timestamp"])[-192:]
     out["generated_at"]=datetime.now(timezone.utc).isoformat()
     path.write_text(json.dumps(out,indent=2,allow_nan=False))
     print("Derivatives errors:",out["errors"])
