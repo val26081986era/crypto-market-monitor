@@ -1,0 +1,21 @@
+name: Scenario Journal Test
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: scenario-journal-test
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Unit tests
+        run: python -m unittest -v test_scenario_journal.py
+      - name: Evaluate real scenario registry
+        run: python scenario_journal.py
+      - name: Show summary
+        run: python -c "import json; d=json.load(open('data/scenario_journal.json')); print('Recorded scenarios:',d['scenario_count']); print('Results:',d['results'])"
