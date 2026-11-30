@@ -121,6 +121,15 @@ def main():
     success = 0
 
     coins = load_coins()
+    # Remove only generated timeframe files for excluded coins.
+    for base, suffix in ((Path("data"), ".json"), (Path("data/charts"), ".png")):
+        if base.exists():
+            for folder in base.iterdir():
+                if folder.is_dir() and re.fullmatch(r"[A-Z0-9]{2,15}", folder.name) and folder.name not in coins:
+                    for tf in FRAMES:
+                        (folder / (tf + suffix)).unlink(missing_ok=True)
+                    if not any(folder.iterdir()):
+                        folder.rmdir()
     index = {}
     diagnostics = []
     for coin in coins:
