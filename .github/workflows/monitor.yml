@@ -32,6 +32,9 @@ jobs:
       - name: Calculate technical indicators
         run: python analyze_data.py
 
+      - name: Collect derivatives data
+        run: python collect_derivatives.py
+
       - name: Save market data
         run: |
           git config user.name "crypto-monitor"
