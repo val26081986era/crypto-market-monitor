@@ -1,0 +1,51 @@
+name: Binance Connectivity Test
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install websocket-client==1.8.0
+      - name: Test public market endpoints
+        shell: bash
+        run: |
+          python - <<'PY'
+          import json, time, urllib.request, urllib.error
+          import websocket
+          def rest():
+              url = "https://fapi.binance.com/fapi/v1/klines?symbol=BTCUSDT&interval=15m&limit=300"
+              with urllib.request.urlopen(url, timeout=15) as response:
+                  rows = json.load(response)
+              assert len(rows) == 300 and len(rows[-1]) >= 6
+              assert 0 <= time.time()*1000-int(rows[-1][0]) <= 1200000
+              return {"count":len(rows),"last_open":rows[-1][0],"close":rows[-1][4]}
+          def ws(url, request=None):
+              with_connection = websocket.create_connection(url, timeout=12)
+              try:
+                  if request:
+                      with_connection.send(json.dumps(request))
+                  return json.loads(with_connection.recv())
+              finally:
+                  with_connection.close()
+          def ticker():
+              d=ws("wss://ws-fapi.binance.com/ws-fapi/v1", {"id":"probe","method":"ticker.price","params":{"symbol":"BTCUSDT"}})
+              assert d.get("status")==200 and d["result"]["symbol"]=="BTCUSDT"
+              assert float(d["result"]["price"])>0
+              return d["result"]
+          def stream():
+              d=ws("wss://fstream.binance.com/market/ws/btcusdt@aggTrade")
+              assert d["s"]=="BTCUSDT" and float(d["p"])>0
+              assert abs(time.time()*1000-int(d["E"]))<60000
+              return {"price":d["p"],"event_time":d["E"]}
+          for name, fn in [("REST klines",rest),("WS API ticker",ticker),("Market stream",stream)]:
+              try:
+                  print(name, "OK", json.dumps(fn()), flush=True)
+              except Exception as e:
+                  print(name, "FAILED", repr(e)[:600], flush=True)
+          PY
