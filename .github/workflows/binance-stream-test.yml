@@ -1,0 +1,47 @@
+name: Binance Candle Stream Test
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install websocket-client==1.8.0
+      - name: Test candle streams
+        run: |
+          python - <<'PY'
+          import json, time, math, websocket
+          coins=json.load(open("coins.json"))
+          frames={"15m":900,"1h":3600,"4h":14400,"1d":86400}
+          expected={(c+"USDT",f) for c in coins for f in frames}
+          streams="/".join(c.lower()+"usdt@kline_"+f for c in coins for f in frames)
+          seen={}
+          try:
+              ws=websocket.create_connection("wss://fstream.binance.com/market/stream?streams="+streams,timeout=8)
+              deadline=time.monotonic()+35
+              try:
+                  while time.monotonic()<deadline and set(seen)!=expected:
+                      d=json.loads(ws.recv()).get("data",{})
+                      k=d.get("k",{})
+                      key=(d.get("s"),k.get("i"))
+                      if key not in expected or key in seen: continue
+                      o,h,l,c,v=[float(k[x]) for x in ("o","h","l","c","v")]
+                      assert all(map(math.isfinite,(o,h,l,c,v))) and 0<l<=min(o,c)<=max(o,c)<=h and v>=0
+                      assert abs(time.time()*1000-int(d["E"]))<60000
+                      assert int(k["T"])-int(k["t"])+1==frames[key[1]]*1000
+                      seen[key]=True
+                      print("OK",*key,"close",c,"closed",k["x"],flush=True)
+              finally:
+                  ws.close()
+          except Exception as e:
+              print("STREAM ERROR",repr(e)[:500])
+          print("RESULT",len(seen),"/",len(expected))
+          print("MISSING",sorted(expected-set(seen)))
+          if set(seen)!=expected: raise SystemExit(1)
+          PY
