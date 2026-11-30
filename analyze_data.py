@@ -131,6 +131,39 @@ def fibonacci(c, wing=3):
             "retracements":{str(k):b["price"]-delta*k for k in (0.236,0.382,0.5,0.618,0.786)},
             "extensions":{str(k):a["price"]+delta*k for k in (1.272,1.618)}}
 
+def liquidity(c, atr, wing=3, lookback=100):
+    """Price-based liquidity proxies, not observed orders."""
+    tolerance = max(atr*0.15, c[-1]["close"]*0.0005)
+    zones, sweeps = [], []
+    for field in ("high","low"):
+        pivots = []
+        for j in range(max(wing,len(c)-lookback),len(c)-wing):
+            p = c[j][field]
+            neighbors = c[j-wing:j]+c[j+1:j+wing+1]
+            if all(p>b[field] for b in neighbors) if field=="high" else all(p<b[field] for b in neighbors):
+                pivots.append((j,p))
+        groups = []
+        for j,p in pivots:
+            group = next((g for g in groups if max([p]+[v for _,v in g])-min([p]+[v for _,v in g])<=tolerance),None)
+            if group is None:
+                groups.append([(j,p)])
+            else:
+                group.append((j,p))
+        for g in groups:
+            level = max(v for _,v in g) if field=="high" else min(v for _,v in g)
+            confirmed = g[-1][0]+wing
+            hit = next((i for i in range(confirmed+1,len(c)) if (c[i][field]>level if field=="high" else c[i][field]<level)),None)
+            z = {"side":"BSL" if field=="high" else "SSL","type":("EQH" if field=="high" else "EQL") if len(g)>1 else "single_pivot","level":level,"touches":len(g),"pivot_times":[c[j]["time"] for j,_ in g],"confirmed_at":c[confirmed]["time"],"status":"untouched" if hit is None else "breached"}
+            if hit is not None:
+                b=c[hit]
+                if (b["close"]<level if field=="high" else b["close"]>level):
+                    z["status"]="swept"
+                    sweeps.append({"side":z["side"],"level":level,"time":b["time"],"close":b["close"],"age_closed_bars":len(c)-1-hit})
+            zones.append(z)
+    zones.sort(key=lambda z:abs(z["level"]-c[-1]["close"]))
+    sweeps.sort(key=lambda s:s["time"])
+    return {"method":"price_proxy","tolerance":tolerance,"lookback_bars":lookback,"zones":zones,"recent_sweeps":sweeps[-10:]}
+
 def analyze(rows):
     c = [r for r in rows if r["closed"]]
     if len(c) < 200:
@@ -146,7 +179,7 @@ def analyze(rows):
     tr = [max(b["high"]-b["low"],abs(b["high"]-a["close"]),abs(b["low"]-a["close"])) for a,b in zip(c,c[1:])]
     vol = mean([r["volume"] for r in c[-21:-1]])
     return {"closed_candles":len(c),"last_closed_time":c[-1]["time"],
-            "close":x[-1],"structure":structure(c),"divergences":divergences(c),"fibonacci":fibonacci(c),"rsi14":rsi,"ema":{str(n):ema(x,n)[-1] for n in (20,50,100,200)},
+            "close":x[-1],"structure":structure(c),"divergences":divergences(c),"fibonacci":fibonacci(c),"liquidity":liquidity(c,wilder(tr,14)),"rsi14":rsi,"ema":{str(n):ema(x,n)[-1] for n in (20,50,100,200)},
             "macd":macd[-1],"macd_signal":signal,"macd_histogram":macd[-1]-signal,
             "atr14":wilder(tr,14),"volume_ratio_20":c[-1]["volume"]/vol if vol else None,
             "prior_20_high":max(r["high"] for r in c[-21:-1]),
