@@ -19,6 +19,13 @@ class LedgerTests(unittest.TestCase):
         self.assertEqual(l["records"][0]["status"],"watch")
         self.assertIsNone(l["records"][0]["entry"])
 
+    def test_valid_watch_baseline_is_not_quarantined(self):
+        c=candidate()
+        ds=data([bar(BAR_MS,99)])
+        l=sync({"records":[]},c,ds)
+        sync(l,c,ds)
+        self.assertEqual(l["records"][0]["status"],"watch")
+
     def test_legacy_prepublication_entry_quarantined(self):
         c=candidate()
         old={"id":"old","coin":"BTC","direction":"LONG","source":"okx",
