@@ -64,6 +64,48 @@ def structure(c, wing=3):
     resistance=sorted({p["price"] for p in highs if p["price"]>price})[:3]
     return {"pivot_wing":wing,"trend":trend,"break_bias":bias,"highs":highs[-5:],"lows":lows[-5:],"events":events[-5:],"support_candidates":support,"resistance_candidates":resistance}
 
+def rsi_series(x, n=14):
+    out = [None] * min(n, len(x))
+    if len(x) <= n:
+        return out
+    d = [b-a for a,b in zip(x,x[1:])]
+    g = mean(max(v,0) for v in d[:n])
+    l = mean(max(-v,0) for v in d[:n])
+    def value():
+        return 100-100/(1+g/l) if l else (100 if g else 50)
+    out.append(value())
+    for v in d[n:]:
+        g = (g*(n-1)+max(v,0))/n
+        l = (l*(n-1)+max(-v,0))/n
+        out.append(value())
+    return out
+
+def divergences(c, wing=3, max_gap=60):
+    r = rsi_series([b["close"] for b in c])
+    events = []
+    for field in ("low","high"):
+        prev = None
+        for j in range(wing,len(c)-wing):
+            p = c[j][field]
+            neighbors = c[j-wing:j]+c[j+1:j+wing+1]
+            valid = all(p < b[field] for b in neighbors) if field=="low" else all(p > b[field] for b in neighbors)
+            if not valid or r[j] is None:
+                continue
+            if prev is not None and j-prev <= max_gap:
+                q = c[prev][field]
+                kind = None
+                if field=="low":
+                    if p<q and r[j]>r[prev]: kind="regular_bullish"
+                    elif p>q and r[j]<r[prev]: kind="hidden_bullish"
+                else:
+                    if p>q and r[j]<r[prev]: kind="regular_bearish"
+                    elif p<q and r[j]>r[prev]: kind="hidden_bearish"
+                if kind:
+                    events.append({"type":kind,"first_time":c[prev]["time"],"second_time":c[j]["time"],"confirmed_at":c[j+wing]["time"],"first_price":q,"second_price":p,"first_rsi":r[prev],"second_rsi":r[j],"age_closed_bars":len(c)-1-j-wing})
+            prev = j
+    events.sort(key=lambda e:e["confirmed_at"])
+    return {"pivot_wing":wing,"max_gap_bars":max_gap,"rsi_sampling":"price_pivot_bar","events":events[-10:]}
+
 def analyze(rows):
     c = [r for r in rows if r["closed"]]
     if len(c) < 200:
@@ -79,7 +121,7 @@ def analyze(rows):
     tr = [max(b["high"]-b["low"],abs(b["high"]-a["close"]),abs(b["low"]-a["close"])) for a,b in zip(c,c[1:])]
     vol = mean([r["volume"] for r in c[-21:-1]])
     return {"closed_candles":len(c),"last_closed_time":c[-1]["time"],
-            "close":x[-1],"structure":structure(c),"rsi14":rsi,"ema":{str(n):ema(x,n)[-1] for n in (20,50,100,200)},
+            "close":x[-1],"structure":structure(c),"divergences":divergences(c),"rsi14":rsi,"ema":{str(n):ema(x,n)[-1] for n in (20,50,100,200)},
             "macd":macd[-1],"macd_signal":signal,"macd_histogram":macd[-1]-signal,
             "atr14":wilder(tr,14),"volume_ratio_20":c[-1]["volume"]/vol if vol else None,
             "prior_20_high":max(r["high"] for r in c[-21:-1]),
