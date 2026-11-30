@@ -72,7 +72,7 @@ def sync(ledger, candidates, datasets):
     # Their entry timestamps and baseline may predate publication.
     for r in records:
         if r.get("status") in TERMINAL: continue
-        if int(r.get("last_processed_ms",0)) < int(r["created_at_ms"]):
+        if r.get("entry") and int(r["entry"]["time"]) < int(r["created_at_ms"]):
             r["status"]="invalid_precreation"
             r["reason"]="Legacy record processed a candle opened before scenario publication; excluded from performance statistics"
             r["invalidated_at_ms"]=now
