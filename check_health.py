@@ -1,5 +1,6 @@
 """Validate each published snapshot and expose its health."""
 import json, math, os
+from collect_data import load_coins, FRAMES
 from pathlib import Path
 from datetime import datetime, timezone
 
@@ -22,8 +23,12 @@ def main():
     else: gap=None
     for doc in (tech,charts):
         if doc["generated_at"]!=idx["generated_at"]: issues.append("Snapshot mismatch")
-    for coin in ("BTC","ETH","SOL","BNB"):
-        for tf,sec in (("15m",900),("1h",3600),("4h",14400),("1d",86400)):
+    coins=load_coins()
+    expected=len(coins)*len(FRAMES)
+    if set(idx["data"])!=set(coins) or idx.get("expected_datasets")!=expected:
+        issues.append("Configured coin list mismatch")
+    for coin in coins:
+        for tf,sec in FRAMES.items():
             try:
                 meta=idx["data"][coin][tf]
                 assert -10<=age(meta["retrieved_at"])<=300,"stale retrieval"
@@ -46,7 +51,7 @@ def main():
                 assert -10<=now.timestamp()-t/1000<=(900 if metric=="long_short_ratio" else 300),"stale metric"
             except Exception as e: warnings.append(f"{coin}/{metric}: {e}")
     if deriv.get("errors"): warnings.append("Derivatives errors present")
-    out={"checked_at":now.isoformat(),"snapshot_at":idx["generated_at"],"status":"error" if issues else "degraded" if warnings else "ok","valid_datasets":good,"expected_datasets":16,"issues":issues,"warnings":warnings,"previous_snapshot_gap_seconds":gap,"trigger":os.getenv("GITHUB_EVENT_NAME","local")}
+    out={"checked_at":now.isoformat(),"snapshot_at":idx["generated_at"],"status":"error" if issues else "degraded" if warnings else "ok","valid_datasets":good,"expected_datasets":expected,"issues":issues,"warnings":warnings,"previous_snapshot_gap_seconds":gap,"trigger":os.getenv("GITHUB_EVENT_NAME","local")}
     (root/"health.json").write_text(json.dumps(out,indent=2))
     print(json.dumps(out,indent=2))
 
