@@ -1,0 +1,50 @@
+name: Binance History Continuity Test
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Check archive coverage
+        run: |
+          python - <<'PY'
+          import csv, io, zipfile, hashlib, urllib.request, json
+          from datetime import datetime, timezone, timedelta
+          from concurrent.futures import ThreadPoolExecutor
+          now=datetime.now(timezone.utc)
+          coins=json.load(open("coins.json"))
+          frames={"15m":900,"1h":3600,"4h":14400,"1d":86400}
+          def get(url):
+              with urllib.request.urlopen(url,timeout=12) as r: return r.read()
+          def probe(item):
+              coin,tf=item
+              symbol=coin+"USDT"
+              step=frames[tf]*1000
+              current=int(now.timestamp()*1000)//step*step
+              times=set()
+              errors=[]
+              # Recent daily archives suffice to measure the gap to live data.
+              for offset in range(0,5):
+                  day=(now-timedelta(days=offset)).strftime("%Y-%m-%d")
+                  url=f"https://data.binance.vision/data/futures/um/daily/klines/{symbol}/{tf}/{symbol}-{tf}-{day}.zip"
+                  try:
+                      raw=get(url)
+                      assert hashlib.sha256(raw).hexdigest()==get(url+".CHECKSUM").decode().split()[0]
+                      with zipfile.ZipFile(io.BytesIO(raw)) as z:
+                          for row in csv.reader(io.StringIO(z.read(z.namelist()[0]).decode())):
+                              if row and row[0].isdigit(): times.add(int(row[0]))
+                  except Exception as e: errors.append(day+":"+str(e)[:80])
+              latest=max(times) if times else None
+              missing=sum(t not in times for t in range(current-300*step,current,step))
+              gap=max(0,(current-latest)//step-1) if latest is not None else None
+              print(json.dumps({"coin":coin,"tf":tf,"verified_recent_candles":len(times),"latest_archive_open":latest,"missing_before_live":gap,"missing_in_last_300_from_recent_archives":missing,"archive_errors":errors}),flush=True)
+          with ThreadPoolExecutor(max_workers=4) as pool:
+              list(pool.map(probe,[(c,f) for c in coins for f in frames]))
+          PY
