@@ -54,7 +54,20 @@ jobs:
           git add data/
           if ! git diff --cached --quiet; then
             git commit -m "Update crypto market data"
-            git push
+            for attempt in 1 2 3; do
+              git fetch origin "${GITHUB_REF_NAME}"
+              # Refuse to publish if another writer changed market data or collector code.
+              if ! git diff --quiet HEAD^ FETCH_HEAD -- data/ coins.json collect_data.py analyze_data.py collect_derivatives.py render_charts.py check_health.py check_binance_archive.py; then
+                echo "Market data or collector changed during run; refusing stale publish"
+                exit 1
+              fi
+              git rebase FETCH_HEAD
+              if git push origin "HEAD:refs/heads/${GITHUB_REF_NAME}"; then
+                exit 0
+              fi
+              sleep 2
+            done
+            exit 1
           fi
           
 
