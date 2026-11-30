@@ -11,6 +11,24 @@ def candidate(t=BAR_MS):
 def data(bars):
     return {"BTC":{"source":"okx","candles":bars}}
 class LedgerTests(unittest.TestCase):
+    def test_prepublication_candle_cannot_trigger_entry(self):
+        c=candidate(t=BAR_MS+1000)
+        c["snapshot_at"]="1970-01-01T00:15:01+00:00"
+        l=sync({"records":[]},c,data([bar(0,99),bar(BAR_MS,99)]))
+        sync(l,c,data([bar(0,99),bar(BAR_MS,101),bar(2*BAR_MS,101)]))
+        self.assertEqual(l["records"][0]["status"],"watch")
+        self.assertIsNone(l["records"][0]["entry"])
+
+    def test_legacy_prepublication_entry_quarantined(self):
+        c=candidate()
+        old={"id":"old","coin":"BTC","direction":"LONG","source":"okx",
+             "status":"open","created_at_ms":BAR_MS+1000,
+             "last_processed_ms":BAR_MS,"previous_close":101,
+             "entry":{"time":BAR_MS,"price":101}}
+        l=sync({"records":[old]},c,data([bar(0,99),bar(BAR_MS,101)]))
+        self.assertEqual(l["records"][0]["status"],"invalid_precreation")
+        self.assertEqual(len(l["records"]),2)
+
     def test_dedup(self):
         c=candidate()
         ds=data([bar(BAR_MS,99)])
