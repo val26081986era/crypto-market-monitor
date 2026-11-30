@@ -9,7 +9,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: crypto-monitor
+  group: crypto-monitor-${{ github.ref }}
   cancel-in-progress: false
 
 jobs:
@@ -33,7 +33,7 @@ jobs:
         run: |
           git config user.name "crypto-monitor"
           git config user.email "crypto-monitor@users.noreply.github.com"
-          git add data/latest.json
+          git add data/
           if ! git diff --cached --quiet; then
             git commit -m "Update crypto market data"
             git push
