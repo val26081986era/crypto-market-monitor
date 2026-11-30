@@ -7,7 +7,7 @@ import json
 from datetime import datetime, timezone
 from pathlib import Path
 
-TERMINAL={"tp2","stopped","ambiguous","ambiguous_entry","expired","data_gap"}
+TERMINAL={"tp2","stopped","ambiguous","ambiguous_entry","expired","data_gap","invalid_precreation"}
 MAX_WATCH_BARS=24
 MAX_OPEN_BARS=96
 BAR_MS=900000
@@ -17,6 +17,12 @@ def process(record, bars):
     bars=sorted((b for b in bars if b.get("closed") and int(b["time"])>s["last_processed_ms"]),key=lambda b:int(b["time"]))
     for b in bars:
         t=int(b["time"])
+        # Never evaluate an entry on a candle that opened before publication.
+        # Its intrabar path may have occurred before the plan existed.
+        if t < s["created_at_ms"]:
+            s["previous_close"]=float(b["close"])
+            s["last_processed_ms"]=t
+            continue
         if t-s["last_processed_ms"]>BAR_MS:
             s["status"]="data_gap"
             s["reason"]="missing closed 15m candle; no inference across gap"
@@ -62,6 +68,14 @@ def sync(ledger, candidates, datasets):
     records=ledger["records"]
     ids={r["id"] for r in records}
     now=int(datetime.fromisoformat(candidates["snapshot_at"].replace("Z","+00:00")).timestamp()*1000)
+    # Quarantine historical records produced before strict publication-time gating.
+    # Their entry timestamps and baseline may predate publication.
+    for r in records:
+        if r.get("status") in TERMINAL: continue
+        if int(r.get("last_processed_ms",0)) < int(r["created_at_ms"]):
+            r["status"]="invalid_precreation"
+            r["reason"]="Legacy record processed a candle opened before scenario publication; excluded from performance statistics"
+            r["invalidated_at_ms"]=now
     # First update old records; never silently skip history.
     for r in records:
         if r["status"] in TERMINAL: continue
@@ -76,7 +90,8 @@ def sync(ledger, candidates, datasets):
             continue
         data=datasets.get(p["coin"])
         if not data or data.get("source")!=p["source"]: continue
-        closed=[b for b in data["candles"] if b.get("closed") and int(b["time"])<=p["created_at_ms"]]
+        # Candle timestamps are OPEN times; only use bars fully closed by publication.
+        closed=[b for b in data["candles"] if b.get("closed") and int(b["time"])+BAR_MS<=p["created_at_ms"]]
         if not closed: continue
         latest=max(closed,key=lambda b:b["time"])
         if now-int(latest["time"])>2*BAR_MS: continue
