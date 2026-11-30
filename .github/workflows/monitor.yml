@@ -47,6 +47,15 @@ jobs:
       - name: Validate snapshot health
         run: python check_health.py
 
+      - name: Validate paper scenario engine
+        run: python -m unittest -v test_generate_scenarios.py test_scenario_ledger.py
+
+      - name: Generate hypothetical WATCH candidates
+        run: python generate_scenarios.py
+
+      - name: Update persistent paper scenario ledger
+        run: python scenario_ledger.py
+
       - name: Save market data
         run: |
           git config user.name "crypto-monitor"
