@@ -8,6 +8,48 @@ import matplotlib.pyplot as plt
 from matplotlib.patches import Rectangle
 from analyze_data import ema, rsi_series
 
+def overlays(p,r,c,start,tech,lo,hi):
+    times={b["time"]:i for i,b in enumerate(c) if i>=start}
+    end=len(c)-1
+    span=max(hi-lo,hi*.0001)
+    def level(y,label,color,style=":"):
+        if lo<=y<=hi:
+            p.hlines(y,max(start,end-24),end+1,color=color,linestyle=style,linewidth=.8,alpha=.7)
+            p.annotate(label,(end+1,y),fontsize=6,color=color,va="center")
+    s=tech["structure"]
+    for e in s["highs"]+s["lows"]:
+        i=times.get(e["time"])
+        if i is not None:
+            p.annotate(e["label"],(i,e["price"]),xytext=(0,8 if e["label"] in ("HH","LH") else -10),textcoords="offset points",ha="center",fontsize=7)
+    for e in s["events"]:
+        i=times.get(e["time"])
+        if i is not None:
+            color="#16845b" if e["direction"]=="bullish" else "#d44b4b"
+            p.scatter(i,e["close"],marker="^" if e["direction"]=="bullish" else "v",color=color,s=25)
+            p.annotate(e["type"],(i,e["close"]),xytext=(0,12),textcoords="offset points",fontsize=7,color=color)
+    for e in tech["divergences"]["events"][-4:]:
+        a,b=times.get(e["first_time"]),times.get(e["second_time"])
+        if a is not None and b is not None:
+            color="#16845b" if e["type"].endswith("bullish") else "#d44b4b"
+            p.plot([a,b],[e["first_price"],e["second_price"]],color=color,linestyle="--",linewidth=1.2)
+            r.plot([a,b],[e["first_rsi"],e["second_rsi"]],color=color,linewidth=1.5)
+            r.annotate(e["type"].replace("_"," "),(b,e["second_rsi"]),fontsize=6,color=color)
+    fib=tech.get("fibonacci") or {}
+    for k,y in fib.get("retracements",{}).items():
+        level(y,"Fib "+k,"#8754b3")
+    for k,y in fib.get("extensions",{}).items():
+        level(y,"Ext "+k,"#8754b3")
+    for e in [z for z in tech["liquidity"]["zones"] if z["status"]=="untouched"][:4]:
+        level(e["level"],e["side"]+" "+e["type"],"#357ac4","--")
+    for e in tech["breakout_retest"]["events"][-4:]:
+        i=times.get(e["time"])
+        if i is not None:
+            p.scatter(i,e["break_close"],marker="x",color="#d99b18",s=30)
+        j=times.get(e.get("resolved_at"))
+        if j is not None:
+            p.annotate(e["status"],(j,c[j]["close"]),xytext=(0,-16),textcoords="offset points",fontsize=7,color="#9b6b10")
+    p.set_xlim(start-1,end+12)
+
 def plot(raw, tech, coin, tf, path):
     c=[b for b in raw["candles"] if b["closed"]]
     close=[b["close"] for b in c]
@@ -44,6 +86,7 @@ def plot(raw, tech, coin, tf, path):
             ax.set_ylabel(label);ax.grid(alpha=.15)
         ticks=x[::max(1,len(x)//6)]
         m.set_xticks(ticks,[datetime.fromtimestamp(c[i]["time"]/1000,timezone.utc).strftime("%m-%d %H:%M") for i in ticks],rotation=20)
+        overlays(p,r,c,start,tech,lo,hi)
         p.set_title(f"{coin} / USDT | {tf} | {raw['source'].upper()} | closed candles | UTC")
         path.parent.mkdir(parents=True,exist_ok=True)
         fig.savefig(path,dpi=110)
