@@ -35,6 +35,9 @@ jobs:
       - name: Collect derivatives data
         run: python collect_derivatives.py
 
+      - name: Check Binance archive
+        run: python check_binance_archive.py
+
       - name: Save market data
         run: |
           git config user.name "crypto-monitor"
