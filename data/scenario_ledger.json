@@ -1976,8 +1976,8 @@
       "last_closed_time": 1796220000000,
       "entry": null,
       "tp1_touched": false,
-      "previous_close": 59751.1,
-      "last_processed_ms": 1796239800000
+      "previous_close": 59772.6,
+      "last_processed_ms": 1796240700000
     },
     {
       "id": "ETH-SHORT-1796220951449",
@@ -2001,7 +2001,7 @@
       "entry": null,
       "tp1_touched": false,
       "previous_close": 1677.03,
-      "last_processed_ms": 1796239800000
+      "last_processed_ms": 1796240700000
     },
     {
       "id": "BNB-LONG-1796220951449",
@@ -2087,7 +2087,7 @@
       },
       "tp1_touched": true,
       "previous_close": 1677.03,
-      "last_processed_ms": 1796239800000
+      "last_processed_ms": 1796240700000
     },
     {
       "id": "SOL-SHORT-1796222750969",
@@ -2182,7 +2182,7 @@
       "source": "okx",
       "timeframe": "15m",
       "direction": "LONG",
-      "status": "watch",
+      "status": "open",
       "bias": "SHORT",
       "priority": "countertrend",
       "created_at_ms": 1796230879141,
@@ -2195,10 +2195,14 @@
       "entry_rule": "15m close crossing trigger in direction; hypothetical entry at that close",
       "risk_note": "ATR-based illustrative levels; net R:R, fees, slippage and execution unverified",
       "last_closed_time": 1796229900000,
-      "entry": null,
+      "entry": {
+        "time": 1796240700000,
+        "price": 59772.6,
+        "type": "hypothetical_close"
+      },
       "tp1_touched": false,
-      "previous_close": 59751.1,
-      "last_processed_ms": 1796239800000
+      "previous_close": 59772.6,
+      "last_processed_ms": 1796240700000
     },
     {
       "id": "SOL-LONG-1796230879141",
@@ -2225,8 +2229,8 @@
         "type": "hypothetical_close"
       },
       "tp1_touched": false,
-      "previous_close": 72.67,
-      "last_processed_ms": 1796239800000
+      "previous_close": 72.71,
+      "last_processed_ms": 1796240700000
     },
     {
       "id": "BNB-SHORT-1796230879141",
@@ -2234,7 +2238,7 @@
       "source": "okx",
       "timeframe": "15m",
       "direction": "SHORT",
-      "status": "open",
+      "status": "stopped",
       "bias": "LONG",
       "priority": "countertrend",
       "created_at_ms": 1796230879141,
@@ -2253,8 +2257,9 @@
         "type": "hypothetical_close"
       },
       "tp1_touched": false,
-      "previous_close": 565.56,
-      "last_processed_ms": 1796239800000
+      "previous_close": 566.27,
+      "last_processed_ms": 1796240700000,
+      "resolved_at_ms": 1796240700000
     },
     {
       "id": "BNB-LONG-1796230879141",
@@ -2281,8 +2286,8 @@
         "type": "hypothetical_close"
       },
       "tp1_touched": false,
-      "previous_close": 565.56,
-      "last_processed_ms": 1796239800000
+      "previous_close": 566.27,
+      "last_processed_ms": 1796240700000
     },
     {
       "id": "SOL-SHORT-1796239864636",
@@ -2305,9 +2310,33 @@
       "last_closed_time": 1796238900000,
       "entry": null,
       "tp1_touched": false,
-      "previous_close": 72.67,
-      "last_processed_ms": 1796239800000
+      "previous_close": 72.71,
+      "last_processed_ms": 1796240700000
+    },
+    {
+      "id": "BNB-SHORT-1796241678154",
+      "coin": "BNB",
+      "source": "okx",
+      "timeframe": "15m",
+      "direction": "SHORT",
+      "status": "watch",
+      "bias": "LONG",
+      "priority": "countertrend",
+      "created_at_ms": 1796241678154,
+      "reference_close": 566.27,
+      "trigger": 565.6,
+      "sl": 567.56032023,
+      "tp1": 563.63967977,
+      "tp2": 561.67935955,
+      "risk_reward_gross": 2.0,
+      "entry_rule": "15m close crossing trigger in direction; hypothetical entry at that close",
+      "risk_note": "ATR-based illustrative levels; net R:R, fees, slippage and execution unverified",
+      "last_closed_time": 1796240700000,
+      "entry": null,
+      "tp1_touched": false,
+      "previous_close": 566.27,
+      "last_processed_ms": 1796240700000
     }
   ],
-  "last_snapshot_at": "2026-12-02T19:45:55.040025+00:00"
+  "last_snapshot_at": "2026-12-02T20:01:18.154780+00:00"
 }
