@@ -1,23 +1,17 @@
 {
-  "generated_at": "2026-12-04T09:15:54.469983+00:00",
+  "generated_at": "2026-12-04T09:31:05.530608+00:00",
   "data": {
     "BTC": {
       "15m": {
         "source": "okx",
         "closed_candles": 299,
-        "last_closed_time": 1796374800000,
-        "close": 50952.8,
+        "last_closed_time": 1796375700000,
+        "close": 50855.8,
         "structure": {
           "pivot_wing": 3,
           "trend": "bearish",
           "break_bias": "bearish",
           "highs": [
-            {
-              "time": 1796332500000,
-              "confirmed_at": 1796335200000,
-              "price": 54554.8,
-              "label": "HH"
-            },
             {
               "time": 1796337000000,
               "confirmed_at": 1796339700000,
@@ -41,15 +35,15 @@
               "confirmed_at": 1796368500000,
               "price": 52655.0,
               "label": "LH"
+            },
+            {
+              "time": 1796373000000,
+              "confirmed_at": 1796375700000,
+              "price": 51646.1,
+              "label": "LH"
             }
           ],
           "lows": [
-            {
-              "time": 1796321700000,
-              "confirmed_at": 1796324400000,
-              "price": 51450.3,
-              "label": "LL"
-            },
             {
               "time": 1796328000000,
               "confirmed_at": 1796330700000,
@@ -72,6 +66,12 @@
               "time": 1796363100000,
               "confirmed_at": 1796365800000,
               "price": 51356.1,
+              "label": "LL"
+            },
+            {
+              "time": 1796373000000,
+              "confirmed_at": 1796375700000,
+              "price": 50068.0,
               "label": "LL"
             }
           ],
@@ -113,12 +113,13 @@
             }
           ],
           "support_candidates": [
-            50810.2
+            50810.2,
+            50068.0
           ],
           "resistance_candidates": [
+            51646.1,
             52655.0,
-            52657.8,
-            53480.6
+            52657.8
           ]
         },
         "divergences": {
@@ -127,26 +128,15 @@
           "rsi_sampling": "price_pivot_bar",
           "events": [
             {
-              "type": "regular_bullish",
-              "first_time": 1796230800000,
-              "second_time": 1796236200000,
-              "confirmed_at": 1796238900000,
-              "first_price": 59337.0,
-              "second_price": 59319.5,
-              "first_rsi": 42.08191085877505,
-              "second_rsi": 44.4080931287338,
-              "age_closed_bars": 151
-            },
-            {
               "type": "hidden_bearish",
               "first_time": 1796229900000,
               "second_time": 1796240700000,
               "confirmed_at": 1796243400000,
               "first_price": 60179.8,
               "second_price": 59829.3,
-              "first_rsi": 51.06949630435012,
-              "second_rsi": 55.81520758857419,
-              "age_closed_bars": 146
+              "first_rsi": 51.068749775259334,
+              "second_rsi": 55.81486702067777,
+              "age_closed_bars": 147
             },
             {
               "type": "regular_bullish",
@@ -155,9 +145,9 @@
               "confirmed_at": 1796256000000,
               "first_price": 58931.6,
               "second_price": 58750.0,
-              "first_rsi": 32.538787979399316,
-              "second_rsi": 33.09963900456283,
-              "age_closed_bars": 132
+              "first_rsi": 32.538515180973135,
+              "second_rsi": 33.09947438189104,
+              "age_closed_bars": 133
             },
             {
               "type": "hidden_bearish",
@@ -166,9 +156,9 @@
               "confirmed_at": 1796265900000,
               "first_price": 59829.3,
               "second_price": 59619.0,
-              "first_rsi": 55.81520758857419,
-              "second_rsi": 55.930769152649916,
-              "age_closed_bars": 121
+              "first_rsi": 55.81486702067777,
+              "second_rsi": 55.93071394396516,
+              "age_closed_bars": 122
             },
             {
               "type": "hidden_bullish",
@@ -177,9 +167,9 @@
               "confirmed_at": 1796267700000,
               "first_price": 59092.5,
               "second_price": 59260.6,
-              "first_rsi": 52.142765280573315,
-              "second_rsi": 49.71664314613093,
-              "age_closed_bars": 119
+              "first_rsi": 52.142696140466875,
+              "second_rsi": 49.71658907664904,
+              "age_closed_bars": 120
             },
             {
               "type": "regular_bullish",
@@ -188,9 +178,9 @@
               "confirmed_at": 1796304600000,
               "first_price": 52037.2,
               "second_price": 50810.2,
-              "first_rsi": 10.939011533957682,
-              "second_rsi": 21.17257961880682,
-              "age_closed_bars": 78
+              "first_rsi": 10.939008997375808,
+              "second_rsi": 21.172578688088876,
+              "age_closed_bars": 79
             },
             {
               "type": "hidden_bearish",
@@ -199,9 +189,9 @@
               "confirmed_at": 1796316300000,
               "first_price": 57598.7,
               "second_price": 55029.5,
-              "first_rsi": 30.312145249603176,
-              "second_rsi": 57.33099129926951,
-              "age_closed_bars": 65
+              "first_rsi": 30.312137595221913,
+              "second_rsi": 57.33099108367525,
+              "age_closed_bars": 66
             },
             {
               "type": "regular_bullish",
@@ -210,9 +200,9 @@
               "confirmed_at": 1796330700000,
               "first_price": 51450.3,
               "second_price": 51134.2,
-              "first_rsi": 32.51699891123498,
-              "second_rsi": 54.69015527380013,
-              "age_closed_bars": 49
+              "first_rsi": 32.51699874218828,
+              "second_rsi": 54.69015521729996,
+              "age_closed_bars": 50
             },
             {
               "type": "hidden_bullish",
@@ -221,9 +211,9 @@
               "confirmed_at": 1796346000000,
               "first_price": 51134.2,
               "second_price": 52561.3,
-              "first_rsi": 54.69015527380013,
-              "second_rsi": 51.97487437613491,
-              "age_closed_bars": 32
+              "first_rsi": 54.69015521729996,
+              "second_rsi": 51.974874359258656,
+              "age_closed_bars": 33
             },
             {
               "type": "hidden_bearish",
@@ -232,9 +222,20 @@
               "confirmed_at": 1796368500000,
               "first_price": 52657.8,
               "second_price": 52655.0,
-              "first_rsi": 46.195342833393184,
-              "second_rsi": 53.64105014908563,
-              "age_closed_bars": 7
+              "first_rsi": 46.19534282362167,
+              "second_rsi": 53.64105014531717,
+              "age_closed_bars": 8
+            },
+            {
+              "type": "regular_bullish",
+              "first_time": 1796363100000,
+              "second_time": 1796373000000,
+              "confirmed_at": 1796375700000,
+              "first_price": 51356.1,
+              "second_price": 50068.0,
+              "first_rsi": 39.56116249260852,
+              "second_rsi": 40.877036850881446,
+              "age_closed_bars": 0
             }
           ]
         },
@@ -272,7 +273,7 @@
               "pivot_time": 1796142600000,
               "direction": "bearish",
               "level": 60549.8,
-              "tolerance": 29.110909842977613,
+              "tolerance": 29.05621199919568,
               "break_close": 60480.0,
               "status": "failed",
               "resolved_at": 1796149800000
@@ -282,7 +283,7 @@
               "pivot_time": 1796148000000,
               "direction": "bearish",
               "level": 60325.0,
-              "tolerance": 23.073757079390855,
+              "tolerance": 23.05288482675796,
               "break_close": 60273.7,
               "status": "failed",
               "resolved_at": 1796161500000
@@ -292,7 +293,7 @@
               "pivot_time": 1796158800000,
               "direction": "bearish",
               "level": 60160.0,
-              "tolerance": 22.870511824980685,
+              "tolerance": 22.857131667576724,
               "break_close": 59654.5,
               "status": "expired"
             },
@@ -301,7 +302,7 @@
               "pivot_time": 1796172300000,
               "direction": "bullish",
               "level": 59862.9,
-              "tolerance": 21.97821860504013,
+              "tolerance": 21.97413064832613,
               "break_close": 59989.1,
               "status": "failed",
               "resolved_at": 1796179500000
@@ -311,7 +312,7 @@
               "pivot_time": 1796178600000,
               "direction": "bullish",
               "level": 60095.0,
-              "tolerance": 22.990521533454867,
+              "tolerance": 22.988261947734152,
               "break_close": 60210.4,
               "status": "retested",
               "resolved_at": 1796186700000
@@ -321,7 +322,7 @@
               "pivot_time": 1796189400000,
               "direction": "bullish",
               "level": 60242.7,
-              "tolerance": 23.142181557969735,
+              "tolerance": 23.141380906962418,
               "break_close": 60340.6,
               "status": "retested",
               "resolved_at": 1796199300000
@@ -331,7 +332,7 @@
               "pivot_time": 1796194800000,
               "direction": "bearish",
               "level": 59650.7,
-              "tolerance": 22.198282977100188,
+              "tolerance": 22.19784042359241,
               "break_close": 59611.5,
               "status": "retested",
               "resolved_at": 1796207400000
@@ -341,7 +342,7 @@
               "pivot_time": 1796206500000,
               "direction": "bearish",
               "level": 59560.0,
-              "tolerance": 21.310445841377877,
+              "tolerance": 21.31031063074255,
               "break_close": 59336.3,
               "status": "retested",
               "resolved_at": 1796221800000
@@ -351,7 +352,7 @@
               "pivot_time": 1796236200000,
               "direction": "bearish",
               "level": 59319.5,
-              "tolerance": 20.29347361787164,
+              "tolerance": 20.293458980255558,
               "break_close": 59183.9,
               "status": "failed",
               "resolved_at": 1796248800000
@@ -361,7 +362,7 @@
               "pivot_time": 1796247900000,
               "direction": "bearish",
               "level": 58931.6,
-              "tolerance": 20.956649570101057,
+              "tolerance": 20.956642057190788,
               "break_close": 58904.3,
               "status": "failed",
               "resolved_at": 1796256000000
@@ -371,7 +372,7 @@
               "pivot_time": 1796265000000,
               "direction": "bearish",
               "level": 59260.6,
-              "tolerance": 18.659585289668847,
+              "tolerance": 18.65958331049519,
               "break_close": 59175.4,
               "status": "expired"
             },
@@ -380,7 +381,7 @@
               "pivot_time": 1796283000000,
               "direction": "bearish",
               "level": 55820.9,
-              "tolerance": 46.906544424129095,
+              "tolerance": 46.90654397456643,
               "break_close": 55358.4,
               "status": "expired"
             },
@@ -389,7 +390,7 @@
               "pivot_time": 1796291100000,
               "direction": "bearish",
               "level": 52037.2,
-              "tolerance": 71.58785068031221,
+              "tolerance": 71.58785048135546,
               "break_close": 51308.9,
               "status": "retested",
               "resolved_at": 1796300100000
@@ -399,7 +400,7 @@
               "pivot_time": 1796309100000,
               "direction": "bearish",
               "level": 52169.6,
-              "tolerance": 72.16780169063229,
+              "tolerance": 72.16780165943325,
               "break_close": 51836.6,
               "status": "retested",
               "resolved_at": 1796323500000
@@ -409,7 +410,7 @@
               "pivot_time": 1796321700000,
               "direction": "bearish",
               "level": 51450.3,
-              "tolerance": 65.97723599443044,
+              "tolerance": 65.9772359744303,
               "break_close": 51336.7,
               "status": "failed",
               "resolved_at": 1796328000000
@@ -419,7 +420,7 @@
               "pivot_time": 1796328900000,
               "direction": "bullish",
               "level": 53480.6,
-              "tolerance": 94.1768761399164,
+              "tolerance": 94.1768761270953,
               "break_close": 54101.8,
               "status": "retested",
               "resolved_at": 1796333400000
@@ -429,7 +430,7 @@
               "pivot_time": 1796343300000,
               "direction": "bearish",
               "level": 52561.3,
-              "tolerance": 65.60410802367572,
+              "tolerance": 65.60410802053943,
               "break_close": 52339.2,
               "status": "retested",
               "resolved_at": 1796350500000
@@ -439,7 +440,7 @@
               "pivot_time": 1796352300000,
               "direction": "bearish",
               "level": 51733.5,
-              "tolerance": 51.65531244666957,
+              "tolerance": 51.655312445281574,
               "break_close": 51641.9,
               "status": "retested",
               "resolved_at": 1796360400000
@@ -449,7 +450,7 @@
               "pivot_time": 1796363100000,
               "direction": "bearish",
               "level": 51356.1,
-              "tolerance": 56.58546856980129,
+              "tolerance": 56.5854685690889,
               "break_close": 51036.0,
               "status": "retested",
               "resolved_at": 1796369400000
@@ -458,7 +459,7 @@
         },
         "liquidity": {
           "method": "price_proxy",
-          "tolerance": 96.17993828963272,
+          "tolerance": 93.71779983982479,
           "lookback_bars": 100,
           "zones": [
             {
@@ -485,15 +486,47 @@
             },
             {
               "side": "SSL",
-              "type": "EQL",
+              "type": "single_pivot",
               "level": 51356.1,
-              "touches": 2,
+              "touches": 1,
               "pivot_times": [
-                1796321700000,
                 1796363100000
               ],
               "confirmed_at": 1796365800000,
               "status": "swept"
+            },
+            {
+              "side": "SSL",
+              "type": "single_pivot",
+              "level": 51450.3,
+              "touches": 1,
+              "pivot_times": [
+                1796321700000
+              ],
+              "confirmed_at": 1796324400000,
+              "status": "breached"
+            },
+            {
+              "side": "SSL",
+              "type": "single_pivot",
+              "level": 50068.0,
+              "touches": 1,
+              "pivot_times": [
+                1796373000000
+              ],
+              "confirmed_at": 1796375700000,
+              "status": "untouched"
+            },
+            {
+              "side": "BSL",
+              "type": "single_pivot",
+              "level": 51646.1,
+              "touches": 1,
+              "pivot_times": [
+                1796373000000
+              ],
+              "confirmed_at": 1796375700000,
+              "status": "untouched"
             },
             {
               "side": "SSL",
@@ -613,36 +646,36 @@
               "level": 52561.3,
               "time": 1796347800000,
               "close": 52882.8,
-              "age_closed_bars": 30
+              "age_closed_bars": 31
             },
             {
               "side": "SSL",
               "level": 51733.5,
               "time": 1796357700000,
               "close": 52083.0,
-              "age_closed_bars": 19
+              "age_closed_bars": 20
             },
             {
               "side": "SSL",
               "level": 51356.1,
               "time": 1796366700000,
               "close": 51448.1,
-              "age_closed_bars": 9
+              "age_closed_bars": 10
             }
           ]
         },
-        "rsi14": 43.817876686448045,
+        "rsi14": 42.913162524979306,
         "ema": {
-          "20": 51327.9539062007,
-          "50": 52045.545211596545,
-          "100": 53190.6151924667,
-          "200": 55190.74069076334
+          "20": 51282.986867514934,
+          "50": 51998.889074970066,
+          "100": 53144.484505070424,
+          "200": 55153.207558870105
         },
-        "macd": -425.53479729927494,
-        "macd_signal": -408.2159085282204,
-        "macd_histogram": -17.31888877105456,
-        "atr14": 641.1995885975515,
-        "volume_ratio_20": 0.548405233149374,
+        "macd": -411.11900275642256,
+        "macd_signal": -408.79652739467485,
+        "macd_histogram": -2.3224753617477063,
+        "atr14": 624.7853322654986,
+        "volume_ratio_20": 0.6244676433955964,
         "prior_20_high": 52655.0,
         "prior_20_low": 50068.0
       },
@@ -2698,19 +2731,13 @@
       "15m": {
         "source": "okx",
         "closed_candles": 299,
-        "last_closed_time": 1796374800000,
-        "close": 1545.73,
+        "last_closed_time": 1796375700000,
+        "close": 1546.21,
         "structure": {
           "pivot_wing": 3,
           "trend": "bearish",
           "break_bias": "bearish",
           "highs": [
-            {
-              "time": 1796332500000,
-              "confirmed_at": 1796335200000,
-              "price": 1664.64,
-              "label": "HH"
-            },
             {
               "time": 1796337000000,
               "confirmed_at": 1796339700000,
@@ -2733,6 +2760,12 @@
               "time": 1796365800000,
               "confirmed_at": 1796368500000,
               "price": 1577.58,
+              "label": "LH"
+            },
+            {
+              "time": 1796373000000,
+              "confirmed_at": 1796375700000,
+              "price": 1565.46,
               "label": "LH"
             }
           ],
@@ -2811,9 +2844,9 @@
             1513.2
           ],
           "resistance_candidates": [
+            1565.46,
             1577.58,
-            1603.85,
-            1622.8
+            1603.85
           ]
         },
         "divergences": {
@@ -2828,9 +2861,9 @@
               "confirmed_at": 1796150700000,
               "first_price": 1682.27,
               "second_price": 1677.2,
-              "first_rsi": 36.127332107823335,
-              "second_rsi": 36.50669230806741,
-              "age_closed_bars": 249
+              "first_rsi": 35.50887126097379,
+              "second_rsi": 36.09373407521165,
+              "age_closed_bars": 250
             },
             {
               "type": "regular_bullish",
@@ -2839,9 +2872,9 @@
               "confirmed_at": 1796184900000,
               "first_price": 1656.13,
               "second_price": 1653.33,
-              "first_rsi": 37.04524990093671,
-              "second_rsi": 42.270305323105525,
-              "age_closed_bars": 211
+              "first_rsi": 36.99406917108255,
+              "second_rsi": 42.239260109881556,
+              "age_closed_bars": 212
             },
             {
               "type": "hidden_bullish",
@@ -2850,9 +2883,9 @@
               "confirmed_at": 1796211000000,
               "first_price": 1661.25,
               "second_price": 1662.59,
-              "first_rsi": 43.57289943930299,
-              "second_rsi": 41.838815775700226,
-              "age_closed_bars": 182
+              "first_rsi": 43.56088182396413,
+              "second_rsi": 41.834814381923685,
+              "age_closed_bars": 183
             },
             {
               "type": "regular_bullish",
@@ -2861,9 +2894,9 @@
               "confirmed_at": 1796228100000,
               "first_price": 1656.79,
               "second_price": 1655.12,
-              "first_rsi": 34.24687067497646,
-              "second_rsi": 37.56229778256719,
-              "age_closed_bars": 163
+              "first_rsi": 34.24563597201791,
+              "second_rsi": 37.56162884986991,
+              "age_closed_bars": 164
             },
             {
               "type": "hidden_bearish",
@@ -2872,9 +2905,9 @@
               "confirmed_at": 1796245200000,
               "first_price": 1683.8,
               "second_price": 1680.42,
-              "first_rsi": 51.50536965599543,
-              "second_rsi": 57.626267196237244,
-              "age_closed_bars": 144
+              "first_rsi": 51.50495852883063,
+              "second_rsi": 57.626072858273005,
+              "age_closed_bars": 145
             },
             {
               "type": "hidden_bullish",
@@ -2883,9 +2916,9 @@
               "confirmed_at": 1796269500000,
               "first_price": 1654.54,
               "second_price": 1657.66,
-              "first_rsi": 52.02548014928963,
-              "second_rsi": 49.872130557788424,
-              "age_closed_bars": 117
+              "first_rsi": 52.02543780709004,
+              "second_rsi": 49.87210150028055,
+              "age_closed_bars": 118
             },
             {
               "type": "hidden_bullish",
@@ -2894,9 +2927,9 @@
               "confirmed_at": 1796285700000,
               "first_price": 1566.19,
               "second_price": 1568.7,
-              "first_rsi": 30.584501362984227,
-              "second_rsi": 23.255536760384615,
-              "age_closed_bars": 99
+              "first_rsi": 30.584496390921885,
+              "second_rsi": 23.255532759049714,
+              "age_closed_bars": 100
             },
             {
               "type": "hidden_bearish",
@@ -2905,9 +2938,9 @@
               "confirmed_at": 1796316300000,
               "first_price": 1665.8,
               "second_price": 1624.54,
-              "first_rsi": 50.74638325909896,
-              "second_rsi": 72.61087756233307,
-              "age_closed_bars": 65
+              "first_rsi": 50.74635722436406,
+              "second_rsi": 72.61087739315744,
+              "age_closed_bars": 66
             },
             {
               "type": "regular_bullish",
@@ -2916,36 +2949,36 @@
               "confirmed_at": 1796373000000,
               "first_price": 1542.77,
               "second_price": 1533.5,
-              "first_rsi": 25.260494778561508,
-              "second_rsi": 36.11243778195397,
-              "age_closed_bars": 2
+              "first_rsi": 25.260494773197763,
+              "second_rsi": 36.11243777958616,
+              "age_closed_bars": 3
             }
           ]
         },
         "fibonacci": {
           "start": {
-            "side": "high",
-            "price": 1577.58,
-            "time": 1796365800000,
-            "confirmed_at": 1796368500000
-          },
-          "end": {
             "side": "low",
             "price": 1533.5,
             "time": 1796370300000,
             "confirmed_at": 1796373000000
           },
-          "direction": "down",
+          "end": {
+            "side": "high",
+            "price": 1565.46,
+            "time": 1796373000000,
+            "confirmed_at": 1796375700000
+          },
+          "direction": "up",
           "retracements": {
-            "0.236": 1543.90288,
-            "0.382": 1550.33856,
-            "0.5": 1555.54,
-            "0.618": 1560.74144,
-            "0.786": 1568.14688
+            "0.236": 1557.91744,
+            "0.382": 1553.25128,
+            "0.5": 1549.48,
+            "0.618": 1545.70872,
+            "0.786": 1540.33944
           },
           "extensions": {
-            "1.272": 1521.51024,
-            "1.618": 1506.25856
+            "1.272": 1574.15312,
+            "1.618": 1585.21128
           }
         },
         "breakout_retest": {
@@ -2956,7 +2989,7 @@
               "pivot_time": 1796126400000,
               "direction": "bearish",
               "level": 1707.89,
-              "tolerance": 0.7637821434423282,
+              "tolerance": 0.7678180615636787,
               "break_close": 1701.84,
               "status": "retested",
               "resolved_at": 1796137200000
@@ -2966,7 +2999,7 @@
               "pivot_time": 1796142600000,
               "direction": "bearish",
               "level": 1682.27,
-              "tolerance": 0.9505796028240528,
+              "tolerance": 0.9517245955551433,
               "break_close": 1680.7,
               "status": "retested",
               "resolved_at": 1796148000000
@@ -2976,7 +3009,7 @@
               "pivot_time": 1796158800000,
               "direction": "bearish",
               "level": 1674.16,
-              "tolerance": 0.7798276034498565,
+              "tolerance": 0.780107690961705,
               "break_close": 1651.33,
               "status": "expired"
             },
@@ -2985,7 +3018,7 @@
               "pivot_time": 1796173200000,
               "direction": "bullish",
               "level": 1665.59,
-              "tolerance": 0.701793195536458,
+              "tolerance": 0.7018787689411649,
               "break_close": 1668.83,
               "status": "failed",
               "resolved_at": 1796179500000
@@ -2995,7 +3028,7 @@
               "pivot_time": 1796178600000,
               "direction": "bullish",
               "level": 1671.68,
-              "tolerance": 0.7109712473992317,
+              "tolerance": 0.711022185884684,
               "break_close": 1672.6,
               "status": "retested",
               "resolved_at": 1796185800000
@@ -3005,7 +3038,7 @@
               "pivot_time": 1796189400000,
               "direction": "bullish",
               "level": 1677.24,
-              "tolerance": 0.7310427206695741,
+              "tolerance": 0.7310594807376156,
               "break_close": 1686.64,
               "status": "retested",
               "resolved_at": 1796201100000
@@ -3015,7 +3048,7 @@
               "pivot_time": 1796208300000,
               "direction": "bearish",
               "level": 1662.59,
-              "tolerance": 0.7112911584376276,
+              "tolerance": 0.7112939888086973,
               "break_close": 1660.65,
               "status": "failed",
               "resolved_at": 1796220900000
@@ -3025,7 +3058,7 @@
               "pivot_time": 1796236200000,
               "direction": "bearish",
               "level": 1662.4,
-              "tolerance": 0.6381254802791583,
+              "tolerance": 0.6381257866891161,
               "break_close": 1658.11,
               "status": "retested",
               "resolved_at": 1796249700000
@@ -3035,7 +3068,7 @@
               "pivot_time": 1796247900000,
               "direction": "bearish",
               "level": 1647.11,
-              "tolerance": 0.7128723925487783,
+              "tolerance": 0.7128725749425868,
               "break_close": 1646.19,
               "status": "retested",
               "resolved_at": 1796255100000
@@ -3045,7 +3078,7 @@
               "pivot_time": 1796266800000,
               "direction": "bearish",
               "level": 1657.66,
-              "tolerance": 0.5983964655131224,
+              "tolerance": 0.5983965039839688,
               "break_close": 1653.0,
               "status": "expired"
             },
@@ -3054,7 +3087,7 @@
               "pivot_time": 1796283000000,
               "direction": "bearish",
               "level": 1568.7,
-              "tolerance": 1.313912478066415,
+              "tolerance": 1.3139124874771329,
               "break_close": 1562.05,
               "status": "expired"
             },
@@ -3063,7 +3096,7 @@
               "pivot_time": 1796295600000,
               "direction": "bearish",
               "level": 1513.2,
-              "tolerance": 1.751338333501337,
+              "tolerance": 1.751338337666109,
               "break_close": 1489.49,
               "status": "retested",
               "resolved_at": 1796300100000
@@ -3073,7 +3106,7 @@
               "pivot_time": 1796328000000,
               "direction": "bullish",
               "level": 1622.8,
-              "tolerance": 2.163671585656281,
+              "tolerance": 2.163671585924666,
               "break_close": 1642.45,
               "status": "retested",
               "resolved_at": 1796338800000
@@ -3083,7 +3116,7 @@
               "pivot_time": 1796342400000,
               "direction": "bearish",
               "level": 1607.28,
-              "tolerance": 1.473181289049339,
+              "tolerance": 1.473181289120042,
               "break_close": 1600.91,
               "status": "retested",
               "resolved_at": 1796349600000
@@ -3093,7 +3126,7 @@
               "pivot_time": 1796347800000,
               "direction": "bearish",
               "level": 1594.49,
-              "tolerance": 1.4013306457876797,
+              "tolerance": 1.4013306458442885,
               "break_close": 1589.57,
               "status": "retested",
               "resolved_at": 1796352300000
@@ -3103,7 +3136,7 @@
               "pivot_time": 1796352300000,
               "direction": "bearish",
               "level": 1584.0,
-              "tolerance": 1.2361760983026142,
+              "tolerance": 1.236176098333904,
               "break_close": 1580.93,
               "status": "expired"
             },
@@ -3112,7 +3145,7 @@
               "pivot_time": 1796363100000,
               "direction": "bearish",
               "level": 1542.77,
-              "tolerance": 1.3798105648750236,
+              "tolerance": 1.3798105648853187,
               "break_close": 1535.55,
               "status": "failed",
               "resolved_at": 1796373900000
@@ -3121,7 +3154,7 @@
         },
         "liquidity": {
           "method": "price_proxy",
-          "tolerance": 2.182347928770279,
+          "tolerance": 2.1442159338695976,
           "lookback_bars": 100,
           "zones": [
             {
@@ -3156,6 +3189,17 @@
               ],
               "confirmed_at": 1796328900000,
               "status": "breached"
+            },
+            {
+              "side": "BSL",
+              "type": "single_pivot",
+              "level": 1565.46,
+              "touches": 1,
+              "pivot_times": [
+                1796373000000
+              ],
+              "confirmed_at": 1796375700000,
+              "status": "untouched"
             },
             {
               "side": "SSL",
@@ -3308,50 +3352,50 @@
               "level": 1565.72,
               "time": 1796326200000,
               "close": 1576.08,
-              "age_closed_bars": 54
+              "age_closed_bars": 55
             },
             {
               "side": "BSL",
               "level": 1624.54,
               "time": 1796331600000,
               "close": 1604.75,
-              "age_closed_bars": 48
+              "age_closed_bars": 49
             },
             {
               "side": "SSL",
               "level": 1607.28,
               "time": 1796347800000,
               "close": 1609.1,
-              "age_closed_bars": 30
+              "age_closed_bars": 31
             },
             {
               "side": "SSL",
               "level": 1584.0,
               "time": 1796356800000,
               "close": 1584.12,
-              "age_closed_bars": 20
+              "age_closed_bars": 21
             },
             {
               "side": "SSL",
               "level": 1542.77,
               "time": 1796370300000,
               "close": 1546.36,
-              "age_closed_bars": 5
+              "age_closed_bars": 6
             }
           ]
         },
-        "rsi14": 39.77472336914644,
+        "rsi14": 40.08451201914391,
         "ema": {
-          "20": 1558.7857157326964,
-          "50": 1576.4196067904488,
-          "100": 1589.7291960889434,
-          "200": 1614.1330026593491
+          "20": 1557.588028520059,
+          "50": 1575.2349306725462,
+          "100": 1588.868798972446,
+          "200": 1613.5910316200739
         },
-        "macd": -12.919827158559201,
-        "macd_signal": -13.185734442378624,
-        "macd_histogram": 0.2659072838194234,
-        "atr14": 14.54898619180186,
-        "volume_ratio_20": 0.38701278019123925,
+        "macd": -12.347138066340676,
+        "macd_signal": -13.01801516739518,
+        "macd_histogram": 0.6708771010545043,
+        "atr14": 14.294772892463985,
+        "volume_ratio_20": 0.5671594497790868,
         "prior_20_high": 1592.88,
         "prior_20_low": 1533.5
       },
@@ -5468,19 +5512,13 @@
       "15m": {
         "source": "okx",
         "closed_candles": 299,
-        "last_closed_time": 1796374800000,
-        "close": 66.84,
+        "last_closed_time": 1796375700000,
+        "close": 66.83,
         "structure": {
           "pivot_wing": 3,
           "trend": "bearish",
           "break_bias": "bearish",
           "highs": [
-            {
-              "time": 1796324400000,
-              "confirmed_at": 1796327100000,
-              "price": 67.71,
-              "label": "LH"
-            },
             {
               "time": 1796337000000,
               "confirmed_at": 1796339700000,
@@ -5504,15 +5542,15 @@
               "confirmed_at": 1796368500000,
               "price": 68.28,
               "label": "LH"
+            },
+            {
+              "time": 1796373000000,
+              "confirmed_at": 1796375700000,
+              "price": 67.43,
+              "label": "LH"
             }
           ],
           "lows": [
-            {
-              "time": 1796321700000,
-              "confirmed_at": 1796324400000,
-              "price": 66.28,
-              "label": "HL"
-            },
             {
               "time": 1796326200000,
               "confirmed_at": 1796328900000,
@@ -5535,6 +5573,12 @@
               "time": 1796363100000,
               "confirmed_at": 1796365800000,
               "price": 66.57,
+              "label": "LL"
+            },
+            {
+              "time": 1796373000000,
+              "confirmed_at": 1796375700000,
+              "price": 66.06,
               "label": "LL"
             }
           ],
@@ -5582,8 +5626,8 @@
           ],
           "resistance_candidates": [
             67.34,
-            67.71,
-            68.28
+            67.43,
+            67.71
           ]
         },
         "divergences": {
@@ -5592,26 +5636,15 @@
           "rsi_sampling": "price_pivot_bar",
           "events": [
             {
-              "type": "regular_bullish",
-              "first_time": 1796175900000,
-              "second_time": 1796182200000,
-              "confirmed_at": 1796184900000,
-              "first_price": 72.03,
-              "second_price": 71.89,
-              "first_rsi": 34.81491911732003,
-              "second_rsi": 41.95898249669623,
-              "age_closed_bars": 211
-            },
-            {
               "type": "hidden_bullish",
               "first_time": 1796193000000,
               "second_time": 1796203800000,
               "confirmed_at": 1796206500000,
               "first_price": 72.11,
               "second_price": 72.18,
-              "first_rsi": 43.583959829248315,
-              "second_rsi": 41.17668173404529,
-              "age_closed_bars": 187
+              "first_rsi": 43.57578380079896,
+              "second_rsi": 41.174054652681,
+              "age_closed_bars": 188
             },
             {
               "type": "regular_bullish",
@@ -5620,9 +5653,9 @@
               "confirmed_at": 1796213700000,
               "first_price": 72.18,
               "second_price": 72.16,
-              "first_rsi": 41.126943241229256,
-              "second_rsi": 43.33098126027424,
-              "age_closed_bars": 179
+              "first_rsi": 41.12456017630619,
+              "second_rsi": 43.329028125110646,
+              "age_closed_bars": 180
             },
             {
               "type": "hidden_bearish",
@@ -5631,9 +5664,9 @@
               "confirmed_at": 1796221800000,
               "first_price": 72.76,
               "second_price": 72.52,
-              "first_rsi": 47.24782424318811,
-              "second_rsi": 48.78337393111624,
-              "age_closed_bars": 170
+              "first_rsi": 47.24639990965951,
+              "second_rsi": 48.7823963136902,
+              "age_closed_bars": 171
             },
             {
               "type": "regular_bearish",
@@ -5642,9 +5675,9 @@
               "confirmed_at": 1796225400000,
               "first_price": 72.52,
               "second_price": 72.53,
-              "first_rsi": 48.78337393111624,
-              "second_rsi": 46.60034380715481,
-              "age_closed_bars": 166
+              "first_rsi": 48.7823963136902,
+              "second_rsi": 46.5997381735841,
+              "age_closed_bars": 167
             },
             {
               "type": "regular_bullish",
@@ -5653,9 +5686,9 @@
               "confirmed_at": 1796228100000,
               "first_price": 71.77,
               "second_price": 71.63,
-              "first_rsi": 35.96633939776984,
-              "second_rsi": 37.2533846246031,
-              "age_closed_bars": 163
+              "first_rsi": 35.96554669279374,
+              "second_rsi": 37.25287258942735,
+              "age_closed_bars": 164
             },
             {
               "type": "hidden_bearish",
@@ -5664,9 +5697,9 @@
               "confirmed_at": 1796245200000,
               "first_price": 72.89,
               "second_price": 72.86,
-              "first_rsi": 55.33789692251999,
-              "second_rsi": 61.24676543582797,
-              "age_closed_bars": 144
+              "first_rsi": 55.3376249409684,
+              "second_rsi": 61.24666623035119,
+              "age_closed_bars": 145
             },
             {
               "type": "hidden_bearish",
@@ -5675,9 +5708,9 @@
               "confirmed_at": 1796273100000,
               "first_price": 71.49,
               "second_price": 71.38,
-              "first_rsi": 48.07650955507302,
-              "second_rsi": 48.414864111156675,
-              "age_closed_bars": 113
+              "first_rsi": 48.07649186533172,
+              "second_rsi": 48.41485151361004,
+              "age_closed_bars": 114
             },
             {
               "type": "hidden_bullish",
@@ -5686,9 +5719,9 @@
               "confirmed_at": 1796324400000,
               "first_price": 65.74,
               "second_price": 66.28,
-              "first_rsi": 56.737527410735105,
-              "second_rsi": 47.784260556500016,
-              "age_closed_bars": 56
+              "first_rsi": 56.737527282475384,
+              "second_rsi": 47.784260497311784,
+              "age_closed_bars": 57
             },
             {
               "type": "hidden_bearish",
@@ -5697,9 +5730,20 @@
               "confirmed_at": 1796368500000,
               "first_price": 69.02,
               "second_price": 68.28,
-              "first_rsi": 50.14935195536864,
-              "second_rsi": 52.770722130978804,
-              "age_closed_bars": 7
+              "first_rsi": 50.149351950898634,
+              "second_rsi": 52.77072212931505,
+              "age_closed_bars": 8
+            },
+            {
+              "type": "regular_bullish",
+              "first_time": 1796363100000,
+              "second_time": 1796373000000,
+              "confirmed_at": 1796375700000,
+              "first_price": 66.57,
+              "second_price": 66.06,
+              "first_rsi": 33.8154753199871,
+              "second_rsi": 41.845183561014665,
+              "age_closed_bars": 0
             }
           ]
         },
@@ -5737,7 +5781,7 @@
               "pivot_time": 1796126400000,
               "direction": "bearish",
               "level": 73.53,
-              "tolerance": 0.02790937730222899,
+              "tolerance": 0.027986953671922082,
               "break_close": 73.4,
               "status": "failed",
               "resolved_at": 1796136300000
@@ -5747,7 +5791,7 @@
               "pivot_time": 1796139900000,
               "direction": "bullish",
               "level": 73.68,
-              "tolerance": 0.03852789722294655,
+              "tolerance": 0.03854425977727155,
               "break_close": 73.79,
               "status": "failed",
               "resolved_at": 1796155200000
@@ -5757,7 +5801,7 @@
               "pivot_time": 1796148000000,
               "direction": "bearish",
               "level": 72.85,
-              "tolerance": 0.034209911757879,
+              "tolerance": 0.034214910907873396,
               "break_close": 72.13,
               "status": "expired"
             },
@@ -5766,7 +5810,7 @@
               "pivot_time": 1796178600000,
               "direction": "bullish",
               "level": 72.69,
-              "tolerance": 0.030292556707692143,
+              "tolerance": 0.03029340094349612,
               "break_close": 72.89,
               "status": "retested",
               "resolved_at": 1796186700000
@@ -5776,7 +5820,7 @@
               "pivot_time": 1796185800000,
               "direction": "bullish",
               "level": 72.93,
-              "tolerance": 0.030747881843738153,
+              "tolerance": 0.030748180986293644,
               "break_close": 73.3,
               "status": "failed",
               "resolved_at": 1796201100000
@@ -5786,7 +5830,7 @@
               "pivot_time": 1796216400000,
               "direction": "bearish",
               "level": 72.05,
-              "tolerance": 0.029023484877622525,
+              "tolerance": 0.029023535395581803,
               "break_close": 71.91,
               "status": "retested",
               "resolved_at": 1796220900000
@@ -5796,7 +5840,7 @@
               "pivot_time": 1796237100000,
               "direction": "bearish",
               "level": 71.76,
-              "tolerance": 0.03134590347706347,
+              "tolerance": 0.0313459089460304,
               "break_close": 71.69,
               "status": "retested",
               "resolved_at": 1796248800000
@@ -5806,7 +5850,7 @@
               "pivot_time": 1796247900000,
               "direction": "bearish",
               "level": 71.2,
-              "tolerance": 0.03179625769983987,
+              "tolerance": 0.031796261205721064,
               "break_close": 71.02,
               "status": "failed",
               "resolved_at": 1796261400000
@@ -5816,7 +5860,7 @@
               "pivot_time": 1796266800000,
               "direction": "bearish",
               "level": 70.89,
-              "tolerance": 0.029385868049813715,
+              "tolerance": 0.02938586868741543,
               "break_close": 70.58,
               "status": "expired"
             },
@@ -5825,7 +5869,7 @@
               "pivot_time": 1796283000000,
               "direction": "bearish",
               "level": 66.14,
-              "tolerance": 0.06623664115611831,
+              "tolerance": 0.0662366413120881,
               "break_close": 65.38,
               "status": "expired"
             },
@@ -5834,7 +5878,7 @@
               "pivot_time": 1796291100000,
               "direction": "bearish",
               "level": 64.17,
-              "tolerance": 0.07815421331863642,
+              "tolerance": 0.07815421339297146,
               "break_close": 62.74,
               "status": "retested",
               "resolved_at": 1796302800000
@@ -5844,7 +5888,7 @@
               "pivot_time": 1796286600000,
               "direction": "bullish",
               "level": 67.34,
-              "tolerance": 0.08827691693159145,
+              "tolerance": 0.08827691695793098,
               "break_close": 67.43,
               "status": "retested",
               "resolved_at": 1796312700000
@@ -5854,7 +5898,7 @@
               "pivot_time": 1796324400000,
               "direction": "bullish",
               "level": 67.71,
-              "tolerance": 0.08626339505092927,
+              "tolerance": 0.08626339505786806,
               "break_close": 68.24,
               "status": "failed",
               "resolved_at": 1796328900000
@@ -5864,7 +5908,7 @@
               "pivot_time": 1796341500000,
               "direction": "bearish",
               "level": 68.67,
-              "tolerance": 0.06690738890654192,
+              "tolerance": 0.06690738890771374,
               "break_close": 68.58,
               "status": "retested",
               "resolved_at": 1796350500000
@@ -5874,7 +5918,7 @@
               "pivot_time": 1796351400000,
               "direction": "bearish",
               "level": 67.91,
-              "tolerance": 0.05966451963102283,
+              "tolerance": 0.059664519631670514,
               "break_close": 67.83,
               "status": "failed",
               "resolved_at": 1796357700000
@@ -5884,7 +5928,7 @@
               "pivot_time": 1796363100000,
               "direction": "bearish",
               "level": 66.57,
-              "tolerance": 0.06197655223588653,
+              "tolerance": 0.06197655223607027,
               "break_close": 66.11,
               "status": "failed",
               "resolved_at": 1796373000000
@@ -5893,7 +5937,7 @@
         },
         "liquidity": {
           "method": "price_proxy",
-          "tolerance": 0.0979567157045788,
+          "tolerance": 0.0966383788687424,
           "lookback_bars": 100,
           "zones": [
             {
@@ -5909,14 +5953,15 @@
             },
             {
               "side": "BSL",
-              "type": "single_pivot",
-              "level": 67.34,
-              "touches": 1,
+              "type": "EQH",
+              "level": 67.43,
+              "touches": 2,
               "pivot_times": [
-                1796286600000
+                1796286600000,
+                1796373000000
               ],
-              "confirmed_at": 1796289300000,
-              "status": "breached"
+              "confirmed_at": 1796375700000,
+              "status": "untouched"
             },
             {
               "side": "SSL",
@@ -5929,6 +5974,17 @@
               ],
               "confirmed_at": 1796328900000,
               "status": "breached"
+            },
+            {
+              "side": "SSL",
+              "type": "single_pivot",
+              "level": 66.06,
+              "touches": 1,
+              "pivot_times": [
+                1796373000000
+              ],
+              "confirmed_at": 1796375700000,
+              "status": "untouched"
             },
             {
               "side": "BSL",
@@ -6048,36 +6104,36 @@
               "level": 64.17,
               "time": 1796295600000,
               "close": 64.38,
-              "age_closed_bars": 88
+              "age_closed_bars": 89
             },
             {
               "side": "SSL",
               "level": 68.67,
               "time": 1796347800000,
               "close": 69.09,
-              "age_closed_bars": 30
+              "age_closed_bars": 31
             },
             {
               "side": "SSL",
               "level": 66.57,
               "time": 1796370300000,
               "close": 66.98,
-              "age_closed_bars": 5
+              "age_closed_bars": 6
             }
           ]
         },
-        "rsi14": 43.48597930180752,
+        "rsi14": 43.39226693098527,
         "ema": {
-          "20": 67.27930367410032,
-          "50": 67.69970452252437,
-          "100": 68.06598427561093,
-          "200": 69.23137336025607
+          "20": 67.23651284799553,
+          "50": 67.6655985381365,
+          "100": 68.04160512302899,
+          "200": 69.2151286157936
         },
-        "macd": -0.38319910825933334,
-        "macd_signal": -0.35742564566059976,
-        "macd_histogram": -0.025773462598733587,
-        "atr14": 0.6530447713638586,
-        "volume_ratio_20": 0.5851921080946189,
+        "macd": -0.37155700860249397,
+        "macd_signal": -0.36025191825613684,
+        "macd_histogram": -0.011305090346357127,
+        "atr14": 0.6442558591249493,
+        "volume_ratio_20": 0.4836276001430008,
         "prior_20_high": 68.28,
         "prior_20_low": 66.06
       },
@@ -8144,8 +8200,8 @@
       "15m": {
         "source": "okx",
         "closed_candles": 299,
-        "last_closed_time": 1796374800000,
-        "close": 496.23,
+        "last_closed_time": 1796375700000,
+        "close": 496.56,
         "structure": {
           "pivot_wing": 3,
           "trend": "bearish",
@@ -8272,9 +8328,9 @@
               "confirmed_at": 1796148900000,
               "first_price": 564.06,
               "second_price": 563.18,
-              "first_rsi": 52.56216532747709,
-              "second_rsi": 54.43328587184836,
-              "age_closed_bars": 251
+              "first_rsi": 51.59518216658227,
+              "second_rsi": 53.73565960036848,
+              "age_closed_bars": 252
             },
             {
               "type": "regular_bullish",
@@ -8283,9 +8339,9 @@
               "confirmed_at": 1796184900000,
               "first_price": 563.48,
               "second_price": 562.66,
-              "first_rsi": 47.9288483344729,
-              "second_rsi": 48.43141220754175,
-              "age_closed_bars": 211
+              "first_rsi": 47.880411276429726,
+              "second_rsi": 48.402610122969904,
+              "age_closed_bars": 212
             },
             {
               "type": "regular_bearish",
@@ -8294,9 +8350,9 @@
               "confirmed_at": 1796192100000,
               "first_price": 569.2,
               "second_price": 569.33,
-              "first_rsi": 61.46590488856027,
-              "second_rsi": 54.800438767551,
-              "age_closed_bars": 203
+              "first_rsi": 61.44724101942337,
+              "second_rsi": 54.785387483114235,
+              "age_closed_bars": 204
             },
             {
               "type": "hidden_bullish",
@@ -8305,9 +8361,9 @@
               "confirmed_at": 1796267700000,
               "first_price": 559.64,
               "second_price": 560.83,
-              "first_rsi": 49.30361506215105,
-              "second_rsi": 46.967685249034126,
-              "age_closed_bars": 119
+              "first_rsi": 49.30355186473223,
+              "second_rsi": 46.96763880735725,
+              "age_closed_bars": 120
             },
             {
               "type": "regular_bullish",
@@ -8316,9 +8372,9 @@
               "confirmed_at": 1796304600000,
               "first_price": 509.63,
               "second_price": 499.68,
-              "first_rsi": 11.997347797484196,
-              "second_rsi": 21.96528448163498,
-              "age_closed_bars": 78
+              "first_rsi": 11.997345589991738,
+              "second_rsi": 21.965283675004088,
+              "age_closed_bars": 79
             },
             {
               "type": "hidden_bearish",
@@ -8327,9 +8383,9 @@
               "confirmed_at": 1796316300000,
               "first_price": 538.14,
               "second_price": 529.1,
-              "first_rsi": 23.37285586491403,
-              "second_rsi": 59.4666233742732,
-              "age_closed_bars": 65
+              "first_rsi": 23.372851468280516,
+              "second_rsi": 59.46662312625287,
+              "age_closed_bars": 66
             },
             {
               "type": "regular_bullish",
@@ -8338,9 +8394,9 @@
               "confirmed_at": 1796330700000,
               "first_price": 504.35,
               "second_price": 501.6,
-              "first_rsi": 31.32226227492211,
-              "second_rsi": 54.08918362564261,
-              "age_closed_bars": 49
+              "first_rsi": 31.322262106859696,
+              "second_rsi": 54.089183566871576,
+              "age_closed_bars": 50
             },
             {
               "type": "hidden_bearish",
@@ -8349,9 +8405,9 @@
               "confirmed_at": 1796368500000,
               "first_price": 517.23,
               "second_price": 516.33,
-              "first_rsi": 44.12735961392548,
-              "second_rsi": 53.89217647779746,
-              "age_closed_bars": 7
+              "first_rsi": 44.12735960424767,
+              "second_rsi": 53.892176474080415,
+              "age_closed_bars": 8
             }
           ]
         },
@@ -8399,7 +8455,7 @@
               "pivot_time": 1796146200000,
               "direction": "bullish",
               "level": 563.18,
-              "tolerance": 0.19803108748049247,
+              "tolerance": 0.1979979201406444,
               "break_close": 563.66,
               "status": "retested",
               "resolved_at": 1796150700000
@@ -8409,7 +8465,7 @@
               "pivot_time": 1796150700000,
               "direction": "bullish",
               "level": 565.15,
-              "tolerance": 0.1933010928400425,
+              "tolerance": 0.19328134962584956,
               "break_close": 566.89,
               "status": "failed",
               "resolved_at": 1796164200000
@@ -8419,7 +8475,7 @@
               "pivot_time": 1796173200000,
               "direction": "bullish",
               "level": 567.41,
-              "tolerance": 0.2217959364725299,
+              "tolerance": 0.22179284047380676,
               "break_close": 568.03,
               "status": "failed",
               "resolved_at": 1796179500000
@@ -8429,7 +8485,7 @@
               "pivot_time": 1796189400000,
               "direction": "bullish",
               "level": 569.33,
-              "tolerance": 0.2198070715147249,
+              "tolerance": 0.21980646514467994,
               "break_close": 570.8,
               "status": "retested",
               "resolved_at": 1796199300000
@@ -8439,7 +8495,7 @@
               "pivot_time": 1796194800000,
               "direction": "bearish",
               "level": 564.9,
-              "tolerance": 0.21181580764749894,
+              "tolerance": 0.21181541893398587,
               "break_close": 563.8,
               "status": "retested",
               "resolved_at": 1796206500000
@@ -8449,7 +8505,7 @@
               "pivot_time": 1796216400000,
               "direction": "bearish",
               "level": 562.68,
-              "tolerance": 0.1709513270161167,
+              "tolerance": 0.1709512246148479,
               "break_close": 560.23,
               "status": "failed",
               "resolved_at": 1796222700000
@@ -8498,7 +8554,7 @@
               "pivot_time": 1796278500000,
               "direction": "bearish",
               "level": 536.88,
-              "tolerance": 0.36561192328339437,
+              "tolerance": 0.36561192271141885,
               "break_close": 536.24,
               "status": "retested",
               "resolved_at": 1796283900000
@@ -8508,7 +8564,7 @@
               "pivot_time": 1796283000000,
               "direction": "bearish",
               "level": 533.93,
-              "tolerance": 0.3266438651480772,
+              "tolerance": 0.3266438647814123,
               "break_close": 532.92,
               "status": "expired"
             },
@@ -8517,7 +8573,7 @@
               "pivot_time": 1796291100000,
               "direction": "bearish",
               "level": 509.63,
-              "tolerance": 0.4927619281227495,
+              "tolerance": 0.49276192797207063,
               "break_close": 501.91,
               "status": "retested",
               "resolved_at": 1796300100000
@@ -8527,7 +8583,7 @@
               "pivot_time": 1796321700000,
               "direction": "bearish",
               "level": 504.35,
-              "tolerance": 0.45505965449608016,
+              "tolerance": 0.45505965448093333,
               "break_close": 503.59,
               "status": "failed",
               "resolved_at": 1796328000000
@@ -8537,7 +8593,7 @@
               "pivot_time": 1796328900000,
               "direction": "bullish",
               "level": 518.25,
-              "tolerance": 0.6204418612061323,
+              "tolerance": 0.6204418611964224,
               "break_close": 522.48,
               "status": "retested",
               "resolved_at": 1796339700000
@@ -8547,7 +8603,7 @@
               "pivot_time": 1796332500000,
               "direction": "bullish",
               "level": 527.09,
-              "tolerance": 0.5507546074007797,
+              "tolerance": 0.5507546073935607,
               "break_close": 528.11,
               "status": "failed",
               "resolved_at": 1796337000000
@@ -8557,7 +8613,7 @@
               "pivot_time": 1796343300000,
               "direction": "bearish",
               "level": 517.75,
-              "tolerance": 0.4271748939069072,
+              "tolerance": 0.42717489390470154,
               "break_close": 516.27,
               "status": "expired"
             },
@@ -8566,7 +8622,7 @@
               "pivot_time": 1796352300000,
               "direction": "bearish",
               "level": 511.82,
-              "tolerance": 0.38163635872772766,
+              "tolerance": 0.38163635872641466,
               "break_close": 510.08,
               "status": "failed",
               "resolved_at": 1796365800000
@@ -8576,7 +8632,7 @@
               "pivot_time": 1796363100000,
               "direction": "bearish",
               "level": 504.93,
-              "tolerance": 0.4145353713550482,
+              "tolerance": 0.4145353713546162,
               "break_close": 502.64,
               "status": "retested",
               "resolved_at": 1796373000000
@@ -8585,7 +8641,7 @@
         },
         "liquidity": {
           "method": "price_proxy",
-          "tolerance": 0.7404862342602678,
+          "tolerance": 0.7284157889555476,
           "lookback_bars": 100,
           "zones": [
             {
@@ -8722,17 +8778,6 @@
               ],
               "confirmed_at": 1796339700000,
               "status": "untouched"
-            },
-            {
-              "side": "BSL",
-              "type": "single_pivot",
-              "level": 538.14,
-              "touches": 1,
-              "pivot_times": [
-                1796285700000
-              ],
-              "confirmed_at": 1796288400000,
-              "status": "untouched"
             }
           ],
           "recent_sweeps": [
@@ -8741,29 +8786,29 @@
               "level": 517.75,
               "time": 1796347800000,
               "close": 521.36,
-              "age_closed_bars": 30
+              "age_closed_bars": 31
             },
             {
               "side": "SSL",
               "level": 501.6,
               "time": 1796370300000,
               "close": 502.64,
-              "age_closed_bars": 5
+              "age_closed_bars": 6
             }
           ]
         },
-        "rsi14": 35.65855120449548,
+        "rsi14": 36.227828460340724,
         "ema": {
-          "20": 505.05363382328505,
-          "50": 510.9312768270414,
-          "100": 518.7197167237538,
-          "200": 531.7675829714302
+          "20": 504.2447163163056,
+          "50": 510.3676991253746,
+          "100": 518.281175863863,
+          "200": 531.469729765102
         },
-        "macd": -4.247040593533541,
-        "macd_signal": -3.4331091649246526,
-        "macd_histogram": -0.8139314286088881,
-        "atr14": 4.9365748950684525,
-        "volume_ratio_20": 1.4632676894517984,
+        "macd": -4.394938713640727,
+        "macd_signal": -3.6254750748428015,
+        "macd_histogram": -0.7694636387979252,
+        "atr14": 4.856105259703651,
+        "volume_ratio_20": 0.9960314905630818,
         "prior_20_high": 516.33,
         "prior_20_low": 493.85
       },
