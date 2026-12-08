@@ -7373,8 +7373,8 @@
         "type": "hypothetical_close"
       },
       "tp1_touched": true,
-      "previous_close": 47448.2,
-      "last_processed_ms": 1796718600000
+      "previous_close": 47778.3,
+      "last_processed_ms": 1796719500000
     },
     {
       "id": "SOL-SHORT-1796691680012",
@@ -7423,8 +7423,8 @@
       "last_closed_time": 1796698800000,
       "entry": null,
       "tp1_touched": false,
-      "previous_close": 47448.2,
-      "last_processed_ms": 1796718600000
+      "previous_close": 47778.3,
+      "last_processed_ms": 1796719500000
     },
     {
       "id": "ETH-LONG-1796706959411",
@@ -7447,8 +7447,8 @@
       "last_closed_time": 1796706000000,
       "entry": null,
       "tp1_touched": false,
-      "previous_close": 1436.99,
-      "last_processed_ms": 1796718600000
+      "previous_close": 1446.03,
+      "last_processed_ms": 1796719500000
     },
     {
       "id": "BNB-SHORT-1796706959411",
@@ -7456,7 +7456,7 @@
       "source": "okx",
       "timeframe": "15m",
       "direction": "SHORT",
-      "status": "open",
+      "status": "stopped",
       "bias": "SHORT",
       "priority": "higher",
       "created_at_ms": 1796706959411,
@@ -7475,8 +7475,9 @@
         "type": "hypothetical_close"
       },
       "tp1_touched": true,
-      "previous_close": 449.32,
-      "last_processed_ms": 1796718600000
+      "previous_close": 450.75,
+      "last_processed_ms": 1796719500000,
+      "resolved_at_ms": 1796719500000
     },
     {
       "id": "ETH-SHORT-1796709676583",
@@ -7503,8 +7504,8 @@
         "type": "hypothetical_close"
       },
       "tp1_touched": true,
-      "previous_close": 1436.99,
-      "last_processed_ms": 1796718600000
+      "previous_close": 1446.03,
+      "last_processed_ms": 1796719500000
     },
     {
       "id": "BNB-LONG-1796712349810",
@@ -7527,8 +7528,8 @@
       "last_closed_time": 1796711400000,
       "entry": null,
       "tp1_touched": false,
-      "previous_close": 449.32,
-      "last_processed_ms": 1796718600000
+      "previous_close": 450.75,
+      "last_processed_ms": 1796719500000
     },
     {
       "id": "SOL-SHORT-1796715060409",
@@ -7551,8 +7552,8 @@
       "last_closed_time": 1796714100000,
       "entry": null,
       "tp1_touched": false,
-      "previous_close": 59.47,
-      "last_processed_ms": 1796718600000
+      "previous_close": 59.86,
+      "last_processed_ms": 1796719500000
     },
     {
       "id": "SOL-LONG-1796715060409",
@@ -7560,7 +7561,7 @@
       "source": "okx",
       "timeframe": "15m",
       "direction": "LONG",
-      "status": "watch",
+      "status": "open",
       "bias": "SHORT",
       "priority": "countertrend",
       "created_at_ms": 1796715060409,
@@ -7573,11 +7574,39 @@
       "entry_rule": "15m close crossing trigger in direction; hypothetical entry at that close",
       "risk_note": "ATR-based illustrative levels; net R:R, fees, slippage and execution unverified",
       "last_closed_time": 1796714100000,
+      "entry": {
+        "time": 1796719500000,
+        "price": 59.86,
+        "type": "hypothetical_close"
+      },
+      "tp1_touched": false,
+      "previous_close": 59.86,
+      "last_processed_ms": 1796719500000
+    },
+    {
+      "id": "BNB-SHORT-1796720484360",
+      "coin": "BNB",
+      "source": "okx",
+      "timeframe": "15m",
+      "direction": "SHORT",
+      "status": "watch",
+      "bias": "SHORT",
+      "priority": "higher",
+      "created_at_ms": 1796720484360,
+      "reference_close": 450.75,
+      "trigger": 450.03,
+      "sl": 452.37773455,
+      "tp1": 447.68226545,
+      "tp2": 445.3345309,
+      "risk_reward_gross": 2.0,
+      "entry_rule": "15m close crossing trigger in direction; hypothetical entry at that close",
+      "risk_note": "ATR-based illustrative levels; net R:R, fees, slippage and execution unverified",
+      "last_closed_time": 1796719500000,
       "entry": null,
       "tp1_touched": false,
-      "previous_close": 59.47,
-      "last_processed_ms": 1796718600000
+      "previous_close": 450.75,
+      "last_processed_ms": 1796719500000
     }
   ],
-  "last_snapshot_at": "2026-12-08T08:45:48.635301+00:00"
+  "last_snapshot_at": "2026-12-08T09:01:24.360908+00:00"
 }
