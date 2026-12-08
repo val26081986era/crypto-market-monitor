@@ -5,22 +5,22 @@
     "BTC": {
       "instrument": "BTC-USDT-SWAP",
       "funding": {
-        "rate": 3.8919682494e-06,
+        "rate": 3.2008671658e-06,
         "funding_time": 1796745600000,
         "next_funding_time": 1796774400000,
-        "timestamp": 1796729406822
+        "timestamp": 1796730326631
       },
       "open_interest": {
-        "contracts": 3354767.44000001,
-        "base_currency": 33547.6744000001,
-        "usd": 1605276348.6446447,
-        "timestamp": 1796729462104,
-        "change_contracts_pct": 0.02136699910069151,
-        "change_interval_seconds": 912.534
+        "contracts": 3220443.43000001,
+        "base_currency": 32204.4343000001,
+        "usd": 1540502335.1839347,
+        "timestamp": 1796730350669,
+        "change_contracts_pct": -4.003973819419205,
+        "change_interval_seconds": 888.565
       },
       "long_short_ratio": {
-        "ratio": 1.86,
-        "timestamp": 1796729400000,
+        "ratio": 1.81,
+        "timestamp": 1796730300000,
         "period": "5m",
         "scope": "OKX currency-level contract accounts"
       },
@@ -636,12 +636,6 @@
       },
       "liquidations_status": "sample_only",
       "oi_history": [
-        {
-          "timestamp": 1796560264917,
-          "contracts": 3252307.6600000095,
-          "usd": 1486213536.0055244,
-          "base_currency": 32523.076600000095
-        },
         {
           "timestamp": 1796561149085,
           "contracts": 3167135.0700000073,
@@ -1787,28 +1781,34 @@
           "contracts": 3354767.44000001,
           "usd": 1605276348.6446447,
           "base_currency": 33547.6744000001
+        },
+        {
+          "timestamp": 1796730350669,
+          "contracts": 3220443.43000001,
+          "usd": 1540502335.1839347,
+          "base_currency": 32204.4343000001
         }
       ]
     },
     "ETH": {
       "instrument": "ETH-USDT-SWAP",
       "funding": {
-        "rate": 1.90913678493e-05,
+        "rate": 2.07428303277e-05,
         "funding_time": 1796745600000,
         "next_funding_time": 1796774400000,
-        "timestamp": 1796729406874
+        "timestamp": 1796730326680
       },
       "open_interest": {
-        "contracts": 6605817.550000006,
-        "base_currency": 660581.7550000006,
-        "usd": 966041364.3295509,
-        "timestamp": 1796729462923,
-        "change_contracts_pct": 0.24098577310465163,
-        "change_interval_seconds": 912.49
+        "contracts": 6606293.090000007,
+        "base_currency": 660629.3090000007,
+        "usd": 963580697.521221,
+        "timestamp": 1796730351440,
+        "change_contracts_pct": 0.007198806149300019,
+        "change_interval_seconds": 888.517
       },
       "long_short_ratio": {
-        "ratio": 2.82,
-        "timestamp": 1796729100000,
+        "ratio": 2.75,
+        "timestamp": 1796730000000,
         "period": "5m",
         "scope": "OKX currency-level contract accounts"
       },
@@ -2424,12 +2424,6 @@
       },
       "liquidations_status": "sample_only",
       "oi_history": [
-        {
-          "timestamp": 1796560265499,
-          "contracts": 7008973.010000008,
-          "usd": 992652811.5142611,
-          "base_currency": 700897.3010000008
-        },
         {
           "timestamp": 1796561149992,
           "contracts": 6949476.970000008,
@@ -3575,28 +3569,34 @@
           "contracts": 6605817.550000006,
           "usd": 966041364.3295509,
           "base_currency": 660581.7550000006
+        },
+        {
+          "timestamp": 1796730351440,
+          "contracts": 6606293.090000007,
+          "usd": 963580697.521221,
+          "base_currency": 660629.3090000007
         }
       ]
     },
     "SOL": {
       "instrument": "SOL-USDT-SWAP",
       "funding": {
-        "rate": 4.27828727411e-05,
+        "rate": 4.48105677393e-05,
         "funding_time": 1796745600000,
         "next_funding_time": 1796774400000,
-        "timestamp": 1796729406925
+        "timestamp": 1796730326709
       },
       "open_interest": {
-        "contracts": 2634102.2600000007,
-        "base_currency": 2634102.2600000007,
-        "usd": 159020753.43620005,
-        "timestamp": 1796729463704,
-        "change_contracts_pct": 0.425762778592631,
-        "change_interval_seconds": 912.47
+        "contracts": 2635624.0600000005,
+        "base_currency": 2635624.0600000005,
+        "usd": 158849062.09620002,
+        "timestamp": 1796730352126,
+        "change_contracts_pct": 0.05777300384686157,
+        "change_interval_seconds": 888.422
       },
       "long_short_ratio": {
-        "ratio": 3.11,
-        "timestamp": 1796729400000,
+        "ratio": 3.1,
+        "timestamp": 1796730000000,
         "period": "5m",
         "scope": "OKX currency-level contract accounts"
       },
@@ -3605,6 +3605,12 @@
         "scope": "sample_only",
         "window_seconds": 3600,
         "records": [
+          {
+            "timestamp": 1796729817325,
+            "position_side": "short",
+            "contracts": 13.29,
+            "bankruptcy_price": 60.49
+          },
           {
             "timestamp": 1796729356602,
             "position_side": "short",
@@ -3706,68 +3712,14 @@
             "position_side": "short",
             "contracts": 2.12,
             "bankruptcy_price": 60.09
-          },
-          {
-            "timestamp": 1796726582174,
-            "position_side": "long",
-            "contracts": 10.91,
-            "bankruptcy_price": 59.56
-          },
-          {
-            "timestamp": 1796726580207,
-            "position_side": "long",
-            "contracts": 0.66,
-            "bankruptcy_price": 59.6
-          },
-          {
-            "timestamp": 1796726577610,
-            "position_side": "long",
-            "contracts": 25.95,
-            "bankruptcy_price": 59.63
-          },
-          {
-            "timestamp": 1796726577602,
-            "position_side": "long",
-            "contracts": 1.12,
-            "bankruptcy_price": 59.63
-          },
-          {
-            "timestamp": 1796726577411,
-            "position_side": "long",
-            "contracts": 32.1,
-            "bankruptcy_price": 59.63
-          },
-          {
-            "timestamp": 1796726485714,
-            "position_side": "long",
-            "contracts": 9.76,
-            "bankruptcy_price": 59.67
-          },
-          {
-            "timestamp": 1796726485696,
-            "position_side": "long",
-            "contracts": 1.97,
-            "bankruptcy_price": 59.67
-          },
-          {
-            "timestamp": 1796726482263,
-            "position_side": "long",
-            "contracts": 47.13,
-            "bankruptcy_price": 59.69
           }
         ],
-        "long_contracts": 129.6,
-        "short_contracts": 2354.69,
+        "long_contracts": 0,
+        "short_contracts": 2367.98,
         "complete": false
       },
       "liquidations_status": "sample_only",
       "oi_history": [
-        {
-          "timestamp": 1796560266019,
-          "contracts": 2650587.63,
-          "usd": 160201516.3572,
-          "base_currency": 2650587.63
-        },
         {
           "timestamp": 1796561151094,
           "contracts": 2633011.1800000006,
@@ -4913,28 +4865,34 @@
           "contracts": 2634102.2600000007,
           "usd": 159020753.43620005,
           "base_currency": 2634102.2600000007
+        },
+        {
+          "timestamp": 1796730352126,
+          "contracts": 2635624.0600000005,
+          "usd": 158849062.09620002,
+          "base_currency": 2635624.0600000005
         }
       ]
     },
     "BNB": {
       "instrument": "BNB-USDT-SWAP",
       "funding": {
-        "rate": 7.3279398123e-05,
+        "rate": 7.45426031614e-05,
         "funding_time": 1796745600000,
         "next_funding_time": 1796774400000,
-        "timestamp": 1796729406329
+        "timestamp": 1796730326172
       },
       "open_interest": {
-        "contracts": 5942552.0,
-        "base_currency": 59425.52,
-        "usd": 26736135.7032,
-        "timestamp": 1796729464534,
-        "change_contracts_pct": -0.08833509364629677,
-        "change_interval_seconds": 912.514
+        "contracts": 5935743.0,
+        "base_currency": 59357.43,
+        "usd": 26656234.6644,
+        "timestamp": 1796730352824,
+        "change_contracts_pct": -0.1145804024937469,
+        "change_interval_seconds": 888.29
       },
       "long_short_ratio": {
-        "ratio": 1.59,
-        "timestamp": 1796729100000,
+        "ratio": 1.6,
+        "timestamp": 1796730000000,
         "period": "5m",
         "scope": "OKX currency-level contract accounts"
       },
@@ -4949,12 +4907,6 @@
       },
       "liquidations_status": "sample_only",
       "oi_history": [
-        {
-          "timestamp": 1796560266587,
-          "contracts": 5883095.0,
-          "usd": 26403918.6695,
-          "base_currency": 58830.95
-        },
         {
           "timestamp": 1796561151973,
           "contracts": 5861313.0,
@@ -6100,10 +6052,16 @@
           "contracts": 5942552.0,
           "usd": 26736135.7032,
           "base_currency": 59425.52
+        },
+        {
+          "timestamp": 1796730352824,
+          "contracts": 5935743.0,
+          "usd": 26656234.6644,
+          "base_currency": 59357.43
         }
       ]
     }
   },
   "errors": [],
-  "generated_at": "2026-12-08T11:31:05.009078+00:00"
+  "generated_at": "2026-12-08T11:45:53.276476+00:00"
 }
