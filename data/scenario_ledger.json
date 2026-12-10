@@ -9334,8 +9334,8 @@
         "type": "hypothetical_close"
       },
       "tp1_touched": true,
-      "previous_close": 451.91,
-      "last_processed_ms": 1796885100000
+      "previous_close": 450.37,
+      "last_processed_ms": 1796886000000
     },
     {
       "id": "BTC-LONG-1796848270843",
@@ -9417,8 +9417,8 @@
         "type": "hypothetical_close"
       },
       "tp1_touched": true,
-      "previous_close": 48819.9,
-      "last_processed_ms": 1796885100000
+      "previous_close": 48607.7,
+      "last_processed_ms": 1796886000000
     },
     {
       "id": "SOL-LONG-1796857276976",
@@ -9481,7 +9481,7 @@
       "source": "okx",
       "timeframe": "15m",
       "direction": "LONG",
-      "status": "watch",
+      "status": "expired",
       "bias": "SHORT",
       "priority": "countertrend",
       "created_at_ms": 1796863551441,
@@ -9496,8 +9496,10 @@
       "last_closed_time": 1796862600000,
       "entry": null,
       "tp1_touched": false,
-      "previous_close": 60.96,
-      "last_processed_ms": 1796885100000
+      "previous_close": 60.77,
+      "last_processed_ms": 1796886000000,
+      "reason": "watch expired without confirmed crossing",
+      "resolved_at_ms": 1796886000000
     },
     {
       "id": "BNB-LONG-1796864477069",
@@ -9549,8 +9551,8 @@
       "last_closed_time": 1796866200000,
       "entry": null,
       "tp1_touched": false,
-      "previous_close": 1486.86,
-      "last_processed_ms": 1796885100000
+      "previous_close": 1484.86,
+      "last_processed_ms": 1796886000000
     },
     {
       "id": "SOL-SHORT-1796867150254",
@@ -9573,8 +9575,8 @@
       "last_closed_time": 1796866200000,
       "entry": null,
       "tp1_touched": false,
-      "previous_close": 60.96,
-      "last_processed_ms": 1796885100000
+      "previous_close": 60.77,
+      "last_processed_ms": 1796886000000
     },
     {
       "id": "BTC-LONG-1796871678713",
@@ -9597,8 +9599,8 @@
       "last_closed_time": 1796870700000,
       "entry": null,
       "tp1_touched": false,
-      "previous_close": 48819.9,
-      "last_processed_ms": 1796885100000
+      "previous_close": 48607.7,
+      "last_processed_ms": 1796886000000
     },
     {
       "id": "BNB-LONG-1796880665268",
@@ -9625,8 +9627,8 @@
         "type": "hypothetical_close"
       },
       "tp1_touched": true,
-      "previous_close": 451.91,
-      "last_processed_ms": 1796885100000
+      "previous_close": 450.37,
+      "last_processed_ms": 1796886000000
     },
     {
       "id": "ETH-LONG-1796883354890",
@@ -9653,9 +9655,33 @@
         "type": "hypothetical_close"
       },
       "tp1_touched": false,
-      "previous_close": 1486.86,
-      "last_processed_ms": 1796885100000
+      "previous_close": 1484.86,
+      "last_processed_ms": 1796886000000
+    },
+    {
+      "id": "SOL-LONG-1796886948655",
+      "coin": "SOL",
+      "source": "okx",
+      "timeframe": "15m",
+      "direction": "LONG",
+      "status": "watch",
+      "bias": "SHORT",
+      "priority": "countertrend",
+      "created_at_ms": 1796886948655,
+      "reference_close": 60.77,
+      "trigger": 61.03,
+      "sl": 60.66900495,
+      "tp1": 61.39099505,
+      "tp2": 61.7519901,
+      "risk_reward_gross": 2.0,
+      "entry_rule": "15m close crossing trigger in direction; hypothetical entry at that close",
+      "risk_note": "ATR-based illustrative levels; net R:R, fees, slippage and execution unverified",
+      "last_closed_time": 1796886000000,
+      "entry": null,
+      "tp1_touched": false,
+      "previous_close": 60.77,
+      "last_processed_ms": 1796886000000
     }
   ],
-  "last_snapshot_at": "2026-12-10T07:01:17.072585+00:00"
+  "last_snapshot_at": "2026-12-10T07:15:48.655809+00:00"
 }
