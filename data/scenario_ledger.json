@@ -14224,8 +14224,8 @@
       "last_closed_time": 1797260400000,
       "entry": null,
       "tp1_touched": false,
-      "previous_close": 1434.52,
-      "last_processed_ms": 1797280200000
+      "previous_close": 1431.93,
+      "last_processed_ms": 1797281100000
     },
     {
       "id": "BNB-SHORT-1797262268012",
@@ -14277,8 +14277,8 @@
       "last_closed_time": 1797263100000,
       "entry": null,
       "tp1_touched": false,
-      "previous_close": 440.85,
-      "last_processed_ms": 1797280200000
+      "previous_close": 439.53,
+      "last_processed_ms": 1797281100000
     },
     {
       "id": "SOL-LONG-1797266753937",
@@ -14302,7 +14302,7 @@
       "entry": null,
       "tp1_touched": false,
       "previous_close": 56.43,
-      "last_processed_ms": 1797280200000
+      "last_processed_ms": 1797281100000
     },
     {
       "id": "ETH-SHORT-1797267682591",
@@ -14329,8 +14329,8 @@
         "type": "hypothetical_close"
       },
       "tp1_touched": true,
-      "previous_close": 1434.52,
-      "last_processed_ms": 1797280200000
+      "previous_close": 1431.93,
+      "last_processed_ms": 1797281100000
     },
     {
       "id": "SOL-SHORT-1797267682591",
@@ -14354,7 +14354,7 @@
       "entry": null,
       "tp1_touched": false,
       "previous_close": 56.43,
-      "last_processed_ms": 1797280200000
+      "last_processed_ms": 1797281100000
     },
     {
       "id": "BNB-SHORT-1797267682591",
@@ -14381,8 +14381,8 @@
         "type": "hypothetical_close"
       },
       "tp1_touched": true,
-      "previous_close": 440.85,
-      "last_processed_ms": 1797280200000
+      "previous_close": 439.53,
+      "last_processed_ms": 1797281100000
     },
     {
       "id": "BTC-LONG-1797271279890",
@@ -14390,7 +14390,7 @@
       "source": "okx",
       "timeframe": "15m",
       "direction": "LONG",
-      "status": "open",
+      "status": "stopped",
       "bias": "SHORT",
       "priority": "countertrend",
       "created_at_ms": 1797271279890,
@@ -14409,8 +14409,9 @@
         "type": "hypothetical_close"
       },
       "tp1_touched": false,
-      "previous_close": 46571.4,
-      "last_processed_ms": 1797280200000
+      "previous_close": 46491.9,
+      "last_processed_ms": 1797281100000,
+      "resolved_at_ms": 1797281100000
     },
     {
       "id": "BTC-SHORT-1797279352976",
@@ -14418,7 +14419,7 @@
       "source": "okx",
       "timeframe": "15m",
       "direction": "SHORT",
-      "status": "watch",
+      "status": "open",
       "bias": "SHORT",
       "priority": "higher",
       "created_at_ms": 1797279352976,
@@ -14431,11 +14432,39 @@
       "entry_rule": "15m close crossing trigger in direction; hypothetical entry at that close",
       "risk_note": "ATR-based illustrative levels; net R:R, fees, slippage and execution unverified",
       "last_closed_time": 1797278400000,
+      "entry": {
+        "time": 1797281100000,
+        "price": 46491.9,
+        "type": "hypothetical_close"
+      },
+      "tp1_touched": false,
+      "previous_close": 46491.9,
+      "last_processed_ms": 1797281100000
+    },
+    {
+      "id": "BTC-LONG-1797282083522",
+      "coin": "BTC",
+      "source": "okx",
+      "timeframe": "15m",
+      "direction": "LONG",
+      "status": "watch",
+      "bias": "SHORT",
+      "priority": "countertrend",
+      "created_at_ms": 1797282083522,
+      "reference_close": 46491.9,
+      "trigger": 46795.1,
+      "sl": 46547.64848675,
+      "tp1": 47042.55151325,
+      "tp2": 47290.00302649,
+      "risk_reward_gross": 2.0,
+      "entry_rule": "15m close crossing trigger in direction; hypothetical entry at that close",
+      "risk_note": "ATR-based illustrative levels; net R:R, fees, slippage and execution unverified",
+      "last_closed_time": 1797281100000,
       "entry": null,
       "tp1_touched": false,
-      "previous_close": 46571.4,
-      "last_processed_ms": 1797280200000
+      "previous_close": 46491.9,
+      "last_processed_ms": 1797281100000
     }
   ],
-  "last_snapshot_at": "2026-12-14T20:45:53.144947+00:00"
+  "last_snapshot_at": "2026-12-14T21:01:23.522072+00:00"
 }
