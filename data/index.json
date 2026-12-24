@@ -1,157 +1,301 @@
 {
-  "generated_at": "2026-12-24T21:15:53.643418+00:00",
+  "generated_at": "2026-12-24T21:31:10.736813+00:00",
   "market": "USDT perpetual futures",
   "successful_datasets": 16,
   "expected_datasets": 16,
   "data": {
     "BTC": {
       "15m": {
-        "source": "binance",
+        "source": "okx",
         "symbol": "BTCUSDT",
         "timeframe": "15m",
-        "retrieved_at": "2026-12-24T21:15:42.737023+00:00",
-        "previous_errors": [],
+        "retrieved_at": "2026-12-24T21:31:00.313782+00:00",
+        "previous_errors": [
+          {
+            "source": "binance",
+            "error": "HTTP 451: {\n  \"code\": 0,\n  \"msg\": \"Service unavailable from a restricted location according to 'b. Eligibility' in https://www.binance.com/en/terms. Please contact customer service if you believe you received this message in error.\"\n}"
+          },
+          {
+            "source": "bybit",
+            "error": "HTTP 403: {\n    error:The Amazon CloudFront distribution is configured to block access from your country\n}"
+          }
+        ],
         "count": 300,
         "path": "data/BTC/15m.json"
       },
       "1h": {
-        "source": "binance",
+        "source": "okx",
         "symbol": "BTCUSDT",
         "timeframe": "1h",
-        "retrieved_at": "2026-12-24T21:15:43.436551+00:00",
-        "previous_errors": [],
+        "retrieved_at": "2026-12-24T21:31:00.969653+00:00",
+        "previous_errors": [
+          {
+            "source": "binance",
+            "error": "HTTP 451: {\n  \"code\": 0,\n  \"msg\": \"Service unavailable from a restricted location according to 'b. Eligibility' in https://www.binance.com/en/terms. Please contact customer service if you believe you received this message in error.\"\n}"
+          },
+          {
+            "source": "bybit",
+            "error": "HTTP 403: {\n    error:The Amazon CloudFront distribution is configured to block access from your country\n}"
+          }
+        ],
         "count": 300,
         "path": "data/BTC/1h.json"
       },
       "4h": {
-        "source": "binance",
+        "source": "okx",
         "symbol": "BTCUSDT",
         "timeframe": "4h",
-        "retrieved_at": "2026-12-24T21:15:44.124308+00:00",
-        "previous_errors": [],
+        "retrieved_at": "2026-12-24T21:31:01.635616+00:00",
+        "previous_errors": [
+          {
+            "source": "binance",
+            "error": "HTTP 451: {\n  \"code\": 0,\n  \"msg\": \"Service unavailable from a restricted location according to 'b. Eligibility' in https://www.binance.com/en/terms. Please contact customer service if you believe you received this message in error.\"\n}"
+          },
+          {
+            "source": "bybit",
+            "error": "HTTP 403: {\n    error:The Amazon CloudFront distribution is configured to block access from your country\n}"
+          }
+        ],
         "count": 300,
         "path": "data/BTC/4h.json"
       },
       "1d": {
-        "source": "binance",
+        "source": "okx",
         "symbol": "BTCUSDT",
         "timeframe": "1d",
-        "retrieved_at": "2026-12-24T21:15:44.807838+00:00",
-        "previous_errors": [],
+        "retrieved_at": "2026-12-24T21:31:02.297502+00:00",
+        "previous_errors": [
+          {
+            "source": "binance",
+            "error": "HTTP 451: {\n  \"code\": 0,\n  \"msg\": \"Service unavailable from a restricted location according to 'b. Eligibility' in https://www.binance.com/en/terms. Please contact customer service if you believe you received this message in error.\"\n}"
+          },
+          {
+            "source": "bybit",
+            "error": "HTTP 403: {\n    error:The Amazon CloudFront distribution is configured to block access from your country\n}"
+          }
+        ],
         "count": 300,
         "path": "data/BTC/1d.json"
       }
     },
     "ETH": {
       "15m": {
-        "source": "binance",
+        "source": "okx",
         "symbol": "ETHUSDT",
         "timeframe": "15m",
-        "retrieved_at": "2026-12-24T21:15:45.526248+00:00",
-        "previous_errors": [],
+        "retrieved_at": "2026-12-24T21:31:02.963791+00:00",
+        "previous_errors": [
+          {
+            "source": "binance",
+            "error": "HTTP 451: {\n  \"code\": 0,\n  \"msg\": \"Service unavailable from a restricted location according to 'b. Eligibility' in https://www.binance.com/en/terms. Please contact customer service if you believe you received this message in error.\"\n}"
+          },
+          {
+            "source": "bybit",
+            "error": "HTTP 403: {\n    error:The Amazon CloudFront distribution is configured to block access from your country\n}"
+          }
+        ],
         "count": 300,
         "path": "data/ETH/15m.json"
       },
       "1h": {
-        "source": "binance",
+        "source": "okx",
         "symbol": "ETHUSDT",
         "timeframe": "1h",
-        "retrieved_at": "2026-12-24T21:15:46.220935+00:00",
-        "previous_errors": [],
+        "retrieved_at": "2026-12-24T21:31:03.615702+00:00",
+        "previous_errors": [
+          {
+            "source": "binance",
+            "error": "HTTP 451: {\n  \"code\": 0,\n  \"msg\": \"Service unavailable from a restricted location according to 'b. Eligibility' in https://www.binance.com/en/terms. Please contact customer service if you believe you received this message in error.\"\n}"
+          },
+          {
+            "source": "bybit",
+            "error": "HTTP 403: {\n    error:The Amazon CloudFront distribution is configured to block access from your country\n}"
+          }
+        ],
         "count": 300,
         "path": "data/ETH/1h.json"
       },
       "4h": {
-        "source": "binance",
+        "source": "okx",
         "symbol": "ETHUSDT",
         "timeframe": "4h",
-        "retrieved_at": "2026-12-24T21:15:46.924562+00:00",
-        "previous_errors": [],
+        "retrieved_at": "2026-12-24T21:31:04.276316+00:00",
+        "previous_errors": [
+          {
+            "source": "binance",
+            "error": "HTTP 451: {\n  \"code\": 0,\n  \"msg\": \"Service unavailable from a restricted location according to 'b. Eligibility' in https://www.binance.com/en/terms. Please contact customer service if you believe you received this message in error.\"\n}"
+          },
+          {
+            "source": "bybit",
+            "error": "HTTP 403: {\n    error:The Amazon CloudFront distribution is configured to block access from your country\n}"
+          }
+        ],
         "count": 300,
         "path": "data/ETH/4h.json"
       },
       "1d": {
-        "source": "binance",
+        "source": "okx",
         "symbol": "ETHUSDT",
         "timeframe": "1d",
-        "retrieved_at": "2026-12-24T21:15:47.639548+00:00",
-        "previous_errors": [],
+        "retrieved_at": "2026-12-24T21:31:04.954970+00:00",
+        "previous_errors": [
+          {
+            "source": "binance",
+            "error": "HTTP 451: {\n  \"code\": 0,\n  \"msg\": \"Service unavailable from a restricted location according to 'b. Eligibility' in https://www.binance.com/en/terms. Please contact customer service if you believe you received this message in error.\"\n}"
+          },
+          {
+            "source": "bybit",
+            "error": "HTTP 403: {\n    error:The Amazon CloudFront distribution is configured to block access from your country\n}"
+          }
+        ],
         "count": 300,
         "path": "data/ETH/1d.json"
       }
     },
     "SOL": {
       "15m": {
-        "source": "binance",
+        "source": "okx",
         "symbol": "SOLUSDT",
         "timeframe": "15m",
-        "retrieved_at": "2026-12-24T21:15:48.330652+00:00",
-        "previous_errors": [],
+        "retrieved_at": "2026-12-24T21:31:05.611005+00:00",
+        "previous_errors": [
+          {
+            "source": "binance",
+            "error": "HTTP 451: {\n  \"code\": 0,\n  \"msg\": \"Service unavailable from a restricted location according to 'b. Eligibility' in https://www.binance.com/en/terms. Please contact customer service if you believe you received this message in error.\"\n}"
+          },
+          {
+            "source": "bybit",
+            "error": "HTTP 403: {\n    error:The Amazon CloudFront distribution is configured to block access from your country\n}"
+          }
+        ],
         "count": 300,
         "path": "data/SOL/15m.json"
       },
       "1h": {
-        "source": "binance",
+        "source": "okx",
         "symbol": "SOLUSDT",
         "timeframe": "1h",
-        "retrieved_at": "2026-12-24T21:15:49.011677+00:00",
-        "previous_errors": [],
+        "retrieved_at": "2026-12-24T21:31:06.277429+00:00",
+        "previous_errors": [
+          {
+            "source": "binance",
+            "error": "HTTP 451: {\n  \"code\": 0,\n  \"msg\": \"Service unavailable from a restricted location according to 'b. Eligibility' in https://www.binance.com/en/terms. Please contact customer service if you believe you received this message in error.\"\n}"
+          },
+          {
+            "source": "bybit",
+            "error": "HTTP 403: {\n    error:The Amazon CloudFront distribution is configured to block access from your country\n}"
+          }
+        ],
         "count": 300,
         "path": "data/SOL/1h.json"
       },
       "4h": {
-        "source": "binance",
+        "source": "okx",
         "symbol": "SOLUSDT",
         "timeframe": "4h",
-        "retrieved_at": "2026-12-24T21:15:49.704099+00:00",
-        "previous_errors": [],
+        "retrieved_at": "2026-12-24T21:31:06.941546+00:00",
+        "previous_errors": [
+          {
+            "source": "binance",
+            "error": "HTTP 451: {\n  \"code\": 0,\n  \"msg\": \"Service unavailable from a restricted location according to 'b. Eligibility' in https://www.binance.com/en/terms. Please contact customer service if you believe you received this message in error.\"\n}"
+          },
+          {
+            "source": "bybit",
+            "error": "HTTP 403: {\n    error:The Amazon CloudFront distribution is configured to block access from your country\n}"
+          }
+        ],
         "count": 300,
         "path": "data/SOL/4h.json"
       },
       "1d": {
-        "source": "binance",
+        "source": "okx",
         "symbol": "SOLUSDT",
         "timeframe": "1d",
-        "retrieved_at": "2026-12-24T21:15:50.400498+00:00",
-        "previous_errors": [],
+        "retrieved_at": "2026-12-24T21:31:07.609777+00:00",
+        "previous_errors": [
+          {
+            "source": "binance",
+            "error": "HTTP 451: {\n  \"code\": 0,\n  \"msg\": \"Service unavailable from a restricted location according to 'b. Eligibility' in https://www.binance.com/en/terms. Please contact customer service if you believe you received this message in error.\"\n}"
+          },
+          {
+            "source": "bybit",
+            "error": "HTTP 403: {\n    error:The Amazon CloudFront distribution is configured to block access from your country\n}"
+          }
+        ],
         "count": 300,
         "path": "data/SOL/1d.json"
       }
     },
     "BNB": {
       "15m": {
-        "source": "binance",
+        "source": "okx",
         "symbol": "BNBUSDT",
         "timeframe": "15m",
-        "retrieved_at": "2026-12-24T21:15:51.090777+00:00",
-        "previous_errors": [],
+        "retrieved_at": "2026-12-24T21:31:08.272534+00:00",
+        "previous_errors": [
+          {
+            "source": "binance",
+            "error": "HTTP 451: {\n  \"code\": 0,\n  \"msg\": \"Service unavailable from a restricted location according to 'b. Eligibility' in https://www.binance.com/en/terms. Please contact customer service if you believe you received this message in error.\"\n}"
+          },
+          {
+            "source": "bybit",
+            "error": "HTTP 403: {\n    error:The Amazon CloudFront distribution is configured to block access from your country\n}"
+          }
+        ],
         "count": 300,
         "path": "data/BNB/15m.json"
       },
       "1h": {
-        "source": "binance",
+        "source": "okx",
         "symbol": "BNBUSDT",
         "timeframe": "1h",
-        "retrieved_at": "2026-12-24T21:15:51.779784+00:00",
-        "previous_errors": [],
+        "retrieved_at": "2026-12-24T21:31:08.921822+00:00",
+        "previous_errors": [
+          {
+            "source": "binance",
+            "error": "HTTP 451: {\n  \"code\": 0,\n  \"msg\": \"Service unavailable from a restricted location according to 'b. Eligibility' in https://www.binance.com/en/terms. Please contact customer service if you believe you received this message in error.\"\n}"
+          },
+          {
+            "source": "bybit",
+            "error": "HTTP 403: {\n    error:The Amazon CloudFront distribution is configured to block access from your country\n}"
+          }
+        ],
         "count": 300,
         "path": "data/BNB/1h.json"
       },
       "4h": {
-        "source": "binance",
+        "source": "okx",
         "symbol": "BNBUSDT",
         "timeframe": "4h",
-        "retrieved_at": "2026-12-24T21:15:52.462737+00:00",
-        "previous_errors": [],
+        "retrieved_at": "2026-12-24T21:31:09.577232+00:00",
+        "previous_errors": [
+          {
+            "source": "binance",
+            "error": "HTTP 451: {\n  \"code\": 0,\n  \"msg\": \"Service unavailable from a restricted location according to 'b. Eligibility' in https://www.binance.com/en/terms. Please contact customer service if you believe you received this message in error.\"\n}"
+          },
+          {
+            "source": "bybit",
+            "error": "HTTP 403: {\n    error:The Amazon CloudFront distribution is configured to block access from your country\n}"
+          }
+        ],
         "count": 300,
         "path": "data/BNB/4h.json"
       },
       "1d": {
-        "source": "binance",
+        "source": "okx",
         "symbol": "BNBUSDT",
         "timeframe": "1d",
-        "retrieved_at": "2026-12-24T21:15:53.142690+00:00",
-        "previous_errors": [],
+        "retrieved_at": "2026-12-24T21:31:10.235668+00:00",
+        "previous_errors": [
+          {
+            "source": "binance",
+            "error": "HTTP 451: {\n  \"code\": 0,\n  \"msg\": \"Service unavailable from a restricted location according to 'b. Eligibility' in https://www.binance.com/en/terms. Please contact customer service if you believe you received this message in error.\"\n}"
+          },
+          {
+            "source": "bybit",
+            "error": "HTTP 403: {\n    error:The Amazon CloudFront distribution is configured to block access from your country\n}"
+          }
+        ],
         "count": 300,
         "path": "data/BNB/1d.json"
       }
