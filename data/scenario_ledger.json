@@ -27483,7 +27483,7 @@
       "source": "okx",
       "timeframe": "15m",
       "direction": "SHORT",
-      "status": "watch",
+      "status": "expired",
       "bias": "LONG",
       "priority": "countertrend",
       "created_at_ms": 1798403476813,
@@ -27498,8 +27498,10 @@
       "last_closed_time": 1798402500000,
       "entry": null,
       "tp1_touched": false,
-      "previous_close": 1560.05,
-      "last_processed_ms": 1798425000000
+      "previous_close": 1558.61,
+      "last_processed_ms": 1798425900000,
+      "reason": "watch expired without confirmed crossing",
+      "resolved_at_ms": 1798425900000
     },
     {
       "id": "BTC-LONG-1798404357399",
@@ -27522,8 +27524,8 @@
       "last_closed_time": 1798403400000,
       "entry": null,
       "tp1_touched": false,
-      "previous_close": 48632.7,
-      "last_processed_ms": 1798425000000
+      "previous_close": 48501.1,
+      "last_processed_ms": 1798425900000
     },
     {
       "id": "BNB-LONG-1798404357399",
@@ -27546,8 +27548,8 @@
       "last_closed_time": 1798403400000,
       "entry": null,
       "tp1_touched": false,
-      "previous_close": 460.57,
-      "last_processed_ms": 1798425000000
+      "previous_close": 460.14,
+      "last_processed_ms": 1798425900000
     },
     {
       "id": "BNB-SHORT-1798405282091",
@@ -27657,8 +27659,8 @@
       "last_closed_time": 1798409700000,
       "entry": null,
       "tp1_touched": false,
-      "previous_close": 59.26,
-      "last_processed_ms": 1798425000000
+      "previous_close": 59.08,
+      "last_processed_ms": 1798425900000
     },
     {
       "id": "BTC-SHORT-1798413368061",
@@ -27666,7 +27668,7 @@
       "source": "okx",
       "timeframe": "15m",
       "direction": "SHORT",
-      "status": "open",
+      "status": "tp2",
       "bias": "LONG",
       "priority": "countertrend",
       "created_at_ms": 1798413368061,
@@ -27685,8 +27687,9 @@
         "type": "hypothetical_close"
       },
       "tp1_touched": true,
-      "previous_close": 48632.7,
-      "last_processed_ms": 1798425000000
+      "previous_close": 48501.1,
+      "last_processed_ms": 1798425900000,
+      "resolved_at_ms": 1798425900000
     },
     {
       "id": "BNB-SHORT-1798413368061",
@@ -27738,8 +27741,8 @@
       "last_closed_time": 1798416900000,
       "entry": null,
       "tp1_touched": false,
-      "previous_close": 1560.05,
-      "last_processed_ms": 1798425000000
+      "previous_close": 1558.61,
+      "last_processed_ms": 1798425900000
     },
     {
       "id": "BNB-SHORT-1798420559264",
@@ -27762,8 +27765,8 @@
       "last_closed_time": 1798419600000,
       "entry": null,
       "tp1_touched": false,
-      "previous_close": 460.57,
-      "last_processed_ms": 1798425000000
+      "previous_close": 460.14,
+      "last_processed_ms": 1798425900000
     },
     {
       "id": "SOL-LONG-1798425957618",
@@ -27786,9 +27789,33 @@
       "last_closed_time": 1798425000000,
       "entry": null,
       "tp1_touched": false,
-      "previous_close": 59.26,
-      "last_processed_ms": 1798425000000
+      "previous_close": 59.08,
+      "last_processed_ms": 1798425900000
+    },
+    {
+      "id": "ETH-SHORT-1798426903005",
+      "coin": "ETH",
+      "source": "okx",
+      "timeframe": "15m",
+      "direction": "SHORT",
+      "status": "watch",
+      "bias": "SHORT",
+      "priority": "higher",
+      "created_at_ms": 1798426903005,
+      "reference_close": 1558.61,
+      "trigger": 1556.61,
+      "sl": 1566.25772896,
+      "tp1": 1546.96227104,
+      "tp2": 1537.31454208,
+      "risk_reward_gross": 2.0,
+      "entry_rule": "15m close crossing trigger in direction; hypothetical entry at that close",
+      "risk_note": "ATR-based illustrative levels; net R:R, fees, slippage and execution unverified",
+      "last_closed_time": 1798425900000,
+      "entry": null,
+      "tp1_touched": false,
+      "previous_close": 1558.61,
+      "last_processed_ms": 1798425900000
     }
   ],
-  "last_snapshot_at": "2026-12-28T02:45:57.618642+00:00"
+  "last_snapshot_at": "2026-12-28T03:01:43.005608+00:00"
 }
